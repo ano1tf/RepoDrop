@@ -26,7 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: t.about.aboutTitle,
     description: t.about.aboutLead,
-    keywords: [SITE_NAME, t.about.aboutTitle, "GitHub", ".rar", ".zip", ".tar.gz"],
+    keywords: [
+      SITE_NAME,
+      t.about.aboutTitle,
+      "GitHub",
+      ".rar",
+      ".zip",
+      ".tar.gz",
+    ],
     path: "/a-propos",
     ogLocale: ogLocaleOf(locale),
   });
@@ -39,7 +46,10 @@ export default async function AboutPage() {
   const structuredData = buildAboutStructuredData(origin, {
     title: `${t.about.aboutTitle} — ${SITE_NAME}`,
     description: t.about.aboutLead,
-    breadcrumbs: [{ name: t.footer.home, path: "/" }, { name: t.about.aboutTitle, path: "/a-propos" }],
+    breadcrumbs: [
+      { name: t.footer.home, path: "/" },
+      { name: t.about.aboutTitle, path: "/a-propos" },
+    ],
     inLanguage: locale,
   });
 
@@ -56,47 +66,67 @@ export default async function AboutPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
-      <main className="mx-auto w-full max-w-4xl px-4 py-16 sm:py-24">
-        <nav aria-label={t.about.aboutTitle} className="mb-8">
-          <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
+      <main className="mx-auto w-full max-w-3xl px-[var(--gutter)] py-12 sm:py-16">
+        <nav aria-label={t.about.aboutTitle} className="mb-10">
+          <ol className="flex flex-wrap items-center gap-2 text-xs text-faint">
             {breadcrumbs.map((crumb, index) => (
               <li key={crumb.name} className="flex items-center gap-2">
                 {index > 0 && <span aria-hidden="true">/</span>}
                 {crumb.path === "/" ? (
-                  <LocaleLink href={crumb.path} className="font-medium text-foreground hover:underline">
+                  <LocaleLink
+                    href={crumb.path}
+                    className="font-medium text-chalk hover:underline"
+                  >
                     {crumb.name}
                   </LocaleLink>
                 ) : (
-                  <span className="font-medium text-foreground">{crumb.name}</span>
+                  <span className="font-medium text-chalk">{crumb.name}</span>
                 )}
               </li>
             ))}
           </ol>
         </nav>
 
-        <header className="mb-12">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.about.aboutTitle}</h1>
-          <p className="mt-4 text-lg text-muted-foreground">{t.about.aboutLead}</p>
+        <header className="mb-12 max-w-[52ch]">
+          <h1>{t.about.aboutTitle}</h1>
+          <p className="mt-4 text-lead leading-relaxed text-mist">
+            {t.about.aboutLead}
+          </p>
         </header>
 
         <div className="space-y-12">
           <section>
-            <h2 className="text-xl font-semibold tracking-tight">{t.about.aboutMissionTitle}</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{t.about.aboutIntro}</p>
+            <h2 className="text-xl font-semibold tracking-tight">
+              {t.about.aboutMissionTitle}
+            </h2>
+            <p className="mt-3 leading-relaxed text-mist">
+              {t.about.aboutIntro}
+            </p>
           </section>
 
           {sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="text-xl font-semibold tracking-tight">{section.heading}</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{section.body}</p>
+              <h2 className="text-xl font-semibold tracking-tight">
+                {section.heading}
+              </h2>
+              <p className="mt-3 leading-relaxed text-mist">{section.body}</p>
             </section>
           ))}
         </div>
 
         <div className="mt-16 border-t pt-8">
-          <LocaleLink href="/" className="font-medium text-primary underline-offset-4 hover:underline">
-            <span aria-hidden="true" className="inline-block rtl:rotate-180">←</span> {t.footer.home}
+          <LocaleLink
+            href="/"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            <span aria-hidden="true" className="inline-block rtl:rotate-180">
+              ←
+            </span>{" "}
+            {t.footer.home}
           </LocaleLink>
         </div>
       </main>

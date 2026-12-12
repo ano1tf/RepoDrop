@@ -175,7 +175,7 @@ export const zh: Dict = {
 
   importPage: {
     title: "导入压缩包",
-    dropTitle: "将你的压缩包拖到这里，推送到 GitHub。",
+    dropTitle: "拖入压缩包，直接推送到 GitHub。",
     lead: "拖入包含你代码的 .rar、.zip 或 .tar 文件（也支持 .tar.gz）。在向 GitHub 发送任何内容之前，你会看到完整预览。",
     browseLead: "想先看看账号里已有什么？浏览你的仓库及其内容，不发送任何东西。",
     browseCta: "浏览我的仓库",
@@ -193,7 +193,8 @@ export const zh: Dict = {
     uploading: "正在发送压缩包… {progress}",
     keepOpen: "请勿关闭此标签页。",
     dropHint: "将压缩包拖到此处，或点击浏览",
-    formatsHint: ".rar、.zip、.tar 和 .tar.gz — 最大 {max}（解压后 {extract}）",
+    chooseFile: "选择文件",
+    formatsHint: ".rar、.zip、.tar 和 .tar.gz: 最大 {max}（解压后 {extract}）",
     errorFormat: "不支持的格式：仅接受 .rar、.zip、.tar 和 .tar.gz 文件。",
     errorEmpty: "该文件为空。",
     errorTooLarge: "压缩包过大（最大 {max}）。",

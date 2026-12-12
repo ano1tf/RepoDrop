@@ -9,7 +9,14 @@
  */
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Check, KeyRound, Loader2, Lock, ShieldCheck, Trash2 } from "lucide-react";
+import {
+  Check,
+  KeyRound,
+  Loader2,
+  Lock,
+  ShieldCheck,
+  Trash2,
+} from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -25,7 +32,15 @@ export type StaffSecurityView = {
   updatedAt: string | null;
 };
 
-export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurityView; locale: Locale; copy: Pick<Dict, "staff" | "errors" | "ui"> }) {
+export function StaffPassword({
+  initial,
+  locale,
+  copy,
+}: {
+  initial: StaffSecurityView;
+  locale: Locale;
+  copy: Pick<Dict, "staff" | "errors" | "ui">;
+}) {
   const { staff: t, ui, errors } = copy;
   const localize = useLocalizedPath();
   const router = useRouter();
@@ -34,9 +49,10 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
-  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
-    null,
-  );
+  const [feedback, setFeedback] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
 
   const needsCurrent = view.passwordSet && view.source === "panel";
 
@@ -56,7 +72,10 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
         updatedAt?: string | null;
       };
       if (!res.ok || !data.ok) {
-        setFeedback({ ok: false, text: data.error ?? fill(ui.httpError, { status: res.status }) });
+        setFeedback({
+          ok: false,
+          text: data.error ?? fill(ui.httpError, { status: res.status }),
+        });
         return;
       }
       setView((v) => ({
@@ -70,9 +89,7 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
       setConfirm("");
       setFeedback({
         ok: true,
-        text: password
-          ? ui.saved
-          : t.passwordRemoved,
+        text: password ? ui.saved : t.passwordRemoved,
       });
     } catch {
       setFeedback({ ok: false, text: ui.offline });
@@ -108,7 +125,10 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        setFeedback({ ok: false, text: data.error ?? fill(ui.httpError, { status: res.status }) });
+        setFeedback({
+          ok: false,
+          text: data.error ?? fill(ui.httpError, { status: res.status }),
+        });
         return;
       }
       // Le claim est retiré du cookie : /staff redemande le mot de passe.
@@ -123,11 +143,11 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {/* ------------------------------------------------- état + changement */}
-      <section className="rounded-2xl bg-panel p-5 shadow-panel ring-1 ring-edge">
+      <section className="rounded-[var(--radius-card)] bg-panel p-5 border border-edge">
         <header className="flex items-start justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-sm font-semibold">
-              <KeyRound className="h-4 w-4 text-violet-300" />
+              <KeyRound className="h-4 w-4 text-grape" />
               {t.panelPassword}
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-mist">
@@ -153,9 +173,7 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
           <div className="flex justify-between gap-3">
             <dt className="text-mist">{t.updated}</dt>
             <dd className="text-chalk">
-              {view.updatedAt
-                ? formatDateTime(view.updatedAt, locale)
-                : "—"}
+              {view.updatedAt ? formatDateTime(view.updatedAt, locale) : "—"}
             </dd>
           </div>
         </dl>
@@ -188,10 +206,10 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
           {feedback && (
             <p
               className={cn(
-                "flex items-center gap-2 rounded-lg px-3 py-2 text-xs ring-1",
+                "flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-2 text-xs border",
                 feedback.ok
-                  ? "bg-go/10 text-go ring-go/30"
-                  : "bg-danger/10 text-danger ring-danger/30",
+                  ? "bg-go/10 text-go border border-go/30"
+                  : "bg-danger/10 text-danger border border-danger/30",
               )}
             >
               {feedback.ok ? (
@@ -229,27 +247,32 @@ export function StaffPassword({ initial, locale, copy }: { initial: StaffSecurit
             )}
           </div>
 
-          <p className="text-xs leading-relaxed text-mist/80">
+          <p className="text-xs leading-relaxed text-faint">
             {errors.PASSWORD_TOO_SHORT}
           </p>
         </form>
       </section>
 
       {/* -------------------------------------------------- verrou immédiat */}
-      <section className="rounded-2xl bg-panel p-5 shadow-panel ring-1 ring-edge">
+      <section className="rounded-[var(--radius-card)] bg-panel p-5 border border-edge">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
-          <Lock className="h-4 w-4 text-violet-300" />
+          <Lock className="h-4 w-4 text-grape" />
           {t.session}
         </h2>
         <p className="mt-1 text-xs leading-relaxed text-mist">
           {t.sessionLead}
         </p>
-        <Button variant="outline" className="mt-4" onClick={() => void lockNow()} disabled={busy}>
+        <Button
+          variant="outline"
+          className="mt-4"
+          onClick={() => void lockNow()}
+          disabled={busy}
+        >
           <Lock className="h-4 w-4" />
           {t.lock}
         </Button>
         {!view.passwordSet && (
-          <p className="mt-4 rounded-lg bg-amber/10 px-3 py-2 text-xs text-amber ring-1 ring-amber/30">
+          <p className="mt-4 rounded-[var(--radius-control)] bg-amber/10 px-3 py-2 text-xs text-amber border border-amber/30">
             {t.noLock}
           </p>
         )}
@@ -275,7 +298,7 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-mist"
+        className="mb-1.5 block text-xs font-medium text-mist"
       >
         {label}
       </label>

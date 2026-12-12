@@ -67,28 +67,28 @@ export function ConnectModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="absolute inset-0 bg-ink/85 backdrop-blur-sm" aria-hidden="true" />
+      <div className="absolute inset-0 bg-ink/80" aria-hidden="true" />
 
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="demo-connect-title"
         aria-describedby="demo-connect-description"
-        className="panel relative w-full max-w-md animate-fade-up p-6 text-center"
+        className="panel shadow-overlay relative w-full max-w-md animate-fade-up p-6 text-center"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-go/60 to-transparent"
-        />
-
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-go/15 text-go ring-1 ring-go/30">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-[var(--radius-panel)] border border-edge bg-panel2 text-go">
           <ShieldCheck className="h-6 w-6" aria-hidden="true" />
         </span>
 
-        <h3 id="demo-connect-title" className="mt-4 text-lg font-semibold tracking-tight">
+        <h3 id="demo-connect-title" className="mt-4 text-title">
           {title}
         </h3>
-        <p id="demo-connect-description" className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-mist">{body}</p>
+        <p
+          id="demo-connect-description"
+          className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-mist"
+        >
+          {body}
+        </p>
 
         <div className="mt-5 flex flex-col gap-2.5">
           <LocaleLink
@@ -109,8 +109,11 @@ export function ConnectModal({
           </button>
         </div>
 
-        <p className="mt-4 flex items-start gap-1.5 text-start text-[11px] leading-snug text-mist">
-          <ShieldCheck className="mt-px h-3 w-3 shrink-0 text-go/80" aria-hidden="true" />
+        <p className="mt-4 flex items-start gap-1.5 text-start text-xs leading-snug text-mist">
+          <ShieldCheck
+            className="mt-px h-3 w-3 shrink-0 text-go/80"
+            aria-hidden="true"
+          />
           <span>{note}</span>
         </p>
       </div>

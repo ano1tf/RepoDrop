@@ -1,8 +1,10 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-export interface SwitchProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
+export interface SwitchProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "onChange"
+> {
   checked: boolean;
   onChange: (next: boolean) => void;
   label: string;
@@ -27,9 +29,9 @@ export function Switch({
       onClick={() => onChange(!checked)}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors",
-        "outline-none focus-visible:ring-2 focus-visible:ring-go/60",
+        "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go",
         "disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-go" : "bg-panel2 ring-1 ring-edge",
+        checked ? "bg-go" : "bg-panel2 border border-edge",
         className,
       )}
       {...props}

@@ -5,8 +5,8 @@
  *
  * Deux façons d'entrer, aucune n'est visible à l'œil nu ni annoncée aux
  * lecteurs d'écran (`aria-hidden` + `tabIndex={-1}`) :
- *  1. le point minuscule tout à droite du pied de page (5 clics) ;
- *  2. la séquence Konami au clavier : ↑ ↑ ↓ ↓ ← → ← → B A.
+ * 1. le point minuscule tout à droite du pied de page (5 clics) ;
+ * 2. la séquence Konami au clavier : ↑ ↑ ↓ ↓ ← → ← → B A.
  *
  * L'accès réel reste vérifié côté serveur : cette porte ne fait qu'ouvrir
  * `/staff`, qui renvoie son écran « accès restreint » à qui n'est pas staff.
@@ -104,7 +104,7 @@ export function SecretDoor({ loadingLabel }: { loadingLabel: string }) {
         title=""
         className={cn(
           "h-2 w-2 shrink-0 rounded-full bg-chalk/10 transition-opacity duration-200 ease-out",
-          "hover:bg-chalk/40 focus:outline-none",
+          "hover:bg-chalk/40",
           unlocked && "bg-go",
         )}
       />
@@ -113,10 +113,10 @@ export function SecretDoor({ loadingLabel }: { loadingLabel: string }) {
       {unlocked && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-50 grid place-items-center bg-ink/85 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/85 animate-fade-in"
         >
           <div className="flex flex-col items-center gap-3 text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-2xl bg-violet-500/20 text-violet-200 ring-1 ring-violet-400/40 animate-fade-up">
+            <span className="grid h-16 w-16 place-items-center rounded-[var(--radius-card)] border border-grape/40 bg-grape/15 text-grape animate-fade-up">
               <ShieldCheck className="h-8 w-8" />
             </span>
             <p className="text-sm font-medium text-chalk">{loadingLabel}</p>

@@ -32,12 +32,25 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { useLocalizedPath } from "@/components/LocaleLink";
-import { fill, formatDateTime, formatDuration, formatNumber, formatPercent, formatRelativeTime } from "@/lib/i18n/format";
+import {
+  fill,
+  formatDateTime,
+  formatDuration,
+  formatNumber,
+  formatPercent,
+  formatRelativeTime,
+} from "@/lib/i18n/format";
 import type { Dict } from "@/lib/i18n/types";
 import type { Locale } from "@/lib/i18n/locales";
 import type {
@@ -59,13 +72,18 @@ export function DiscordSettings({
 }) {
   const { discord: t, staff, ui, system, errors } = copy;
   const localize = useLocalizedPath();
-  const duration = (ms: number | null) => ms === null ? "—" : formatDuration(ms, "millisecond", locale);
-  const [settings, setSettings] = useState<DiscordSettingsView>(initial.settings);
+  const duration = (ms: number | null) =>
+    ms === null ? "—" : formatDuration(ms, "millisecond", locale);
+  const [settings, setSettings] = useState<DiscordSettingsView>(
+    initial.settings,
+  );
   const [status, setStatus] = useState<MonitorStatus>(initial.status);
   const [token, setToken] = useState("");
   const [showToken, setShowToken] = useState(false);
   const [channelId, setChannelId] = useState(initial.settings.channelId);
-  const [intervalMin, setIntervalMin] = useState(String(initial.settings.intervalMin));
+  const [intervalMin, setIntervalMin] = useState(
+    String(initial.settings.intervalMin),
+  );
   const [probeUrl, setProbeUrl] = useState(initial.settings.probeUrl);
   const [roleMention, setRoleMention] = useState(initial.settings.roleMention);
   const [heartbeat, setHeartbeat] = useState(initial.settings.heartbeat);
@@ -73,9 +91,10 @@ export function DiscordSettings({
   const [alertOnDown, setAlertOnDown] = useState(initial.settings.alertOnDown);
   const [enabled, setEnabled] = useState(initial.settings.enabled);
   const [busy, setBusy] = useState<string | null>(null);
-  const [message, setMessage] = useState<{ kind: "ok" | "err"; text: string } | null>(
-    null,
-  );
+  const [message, setMessage] = useState<{
+    kind: "ok" | "err";
+    text: string;
+  } | null>(null);
   // Erreur du rafraîchissement automatique : sans elle, une session expirée ou
   // un serveur en erreur figeait le panneau « État du bot » sans aucun indice.
   const [statusError, setStatusError] = useState<string | null>(null);
@@ -101,16 +120,24 @@ export function DiscordSettings({
   }, []);
 
   // Rafraîchissement automatique :
-  //  - à CHAQUE cycle : l'état du moniteur (badges, prochain ping, compteurs) ;
-  //  - au PREMIER cycle réussi seulement : les champs du formulaire, remplis
-  //    depuis la base. Les cycles suivants n'y touchent jamais (la saisie en
-  //    cours ne doit pas être écrasée).
+  // - à CHAQUE cycle : l'état du moniteur (badges, prochain ping, compteurs) ;
+  // - au PREMIER cycle réussi seulement : les champs du formulaire, remplis
+  // depuis la base. Les cycles suivants n'y touchent jamais (la saisie en
+  // cours ne doit pas être écrasée).
   const refresh = useCallback(async () => {
     try {
-      const res = await fetch(localize("/api/staff/settings"), { cache: "no-store" });
-      const body = (await res.json().catch(() => ({}))) as Partial<StaffSettingsResponse> & { error?: string };
+      const res = await fetch(localize("/api/staff/settings"), {
+        cache: "no-store",
+      });
+      const body = (await res
+        .json()
+        .catch(() => ({}))) as Partial<StaffSettingsResponse> & {
+        error?: string;
+      };
       if (!res.ok) {
-        setStatusError(body.error ?? fill(ui.httpError, { status: res.status }));
+        setStatusError(
+          body.error ?? fill(ui.httpError, { status: res.status }),
+        );
         return;
       }
       setStatusError(null);
@@ -127,7 +154,7 @@ export function DiscordSettings({
 
   useEffect(() => {
     void refresh(); // hydration immédiate au montage (attendre 10 s laissait
-    //                   le temps de cliquer « Enregistrer » sur un formulaire vide)
+    // le temps de cliquer « Enregistrer » sur un formulaire vide)
     const iv = setInterval(() => void refresh(), 10_000);
     return () => clearInterval(iv);
   }, [refresh]);
@@ -144,10 +171,16 @@ export function DiscordSettings({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(patch),
       });
-      const body = (await res.json().catch(() => ({}))) as
-        | { settings?: DiscordSettingsView; status?: MonitorStatus; error?: string };
+      const body = (await res.json().catch(() => ({}))) as {
+        settings?: DiscordSettingsView;
+        status?: MonitorStatus;
+        error?: string;
+      };
       if (!res.ok) {
-        setMessage({ kind: "err", text: body.error ?? fill(ui.httpError, { status: res.status }) });
+        setMessage({
+          kind: "err",
+          text: body.error ?? fill(ui.httpError, { status: res.status }),
+        });
         return false;
       }
       if (body.settings) {
@@ -184,18 +217,27 @@ export function DiscordSettings({
         status?: MonitorStatus;
         bot?: { username: string };
         channel?: { name: string } | null;
-        probe?: { ok: boolean; latencyMs: number | null; status: number | null };
+        probe?: {
+          ok: boolean;
+          latencyMs: number | null;
+          status: number | null;
+        };
         sent?: boolean;
       };
       if (!res.ok) {
-        setMessage({ kind: "err", text: body.error ?? fill(ui.httpError, { status: res.status }) });
+        setMessage({
+          kind: "err",
+          text: body.error ?? fill(ui.httpError, { status: res.status }),
+        });
         return;
       }
       if (body.status) setStatus(body.status);
       let text = okText;
       if (body.mode === "webhook") text = t.testWebhook;
       if (body.bot) {
-        text = [t.tokenValid, body.bot.username, body.channel?.name].filter(Boolean).join(" · ");
+        text = [t.tokenValid, body.bot.username, body.channel?.name]
+          .filter(Boolean)
+          .join(" · ");
       }
       if (body.probe) {
         text = [
@@ -205,7 +247,11 @@ export function DiscordSettings({
         ].join(" · ");
       }
       const failed = body.ok === false || Boolean(body.error);
-      setMessage({ kind: failed ? "err" : "ok", text: body.error ?? (failed && !body.probe ? errors.DISCORD_FAILED : text) });
+      setMessage({
+        kind: failed ? "err" : "ok",
+        text:
+          body.error ?? (failed && !body.probe ? errors.DISCORD_FAILED : text),
+      });
     } catch {
       setMessage({ kind: "err", text: ui.offline });
     } finally {
@@ -237,16 +283,14 @@ export function DiscordSettings({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Bot className="h-4 w-4 text-violet-300" />
+            <Bot className="h-4 w-4 text-grape" />
             {t.title}
           </CardTitle>
-          <CardDescription>
-            {t.lead}
-          </CardDescription>
+          <CardDescription>{t.lead}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           {!initial.persistentSecrets && (
-            <p className="rounded-lg bg-amber/10 p-3 text-xs leading-relaxed text-amber ring-1 ring-amber/30">
+            <p className="rounded-[var(--radius-control)] bg-amber/10 p-3 text-xs leading-relaxed text-amber border border-amber/30">
               <ShieldCheck className="me-1 inline h-3.5 w-3.5" />
               {t.secretWarning}
             </p>
@@ -256,9 +300,7 @@ export function DiscordSettings({
             id="discord-token"
             label={t.token}
             hint={
-              settings.tokenSet
-                ? settings.tokenMasked
-                : system.notConfigured
+              settings.tokenSet ? settings.tokenMasked : system.notConfigured
             }
             icon={<KeyRound className="h-4 w-4" />}
           >
@@ -271,7 +313,9 @@ export function DiscordSettings({
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   placeholder={
-                    settings.tokenSet ? t.keepToken : "https://discord.com/api/webhooks/…"
+                    settings.tokenSet
+                      ? t.keepToken
+                      : "https://discord.com/api/webhooks/…"
                   }
                   autoComplete="off"
                   spellCheck={false}
@@ -294,9 +338,7 @@ export function DiscordSettings({
                 <Button
                   type="button"
                   variant="danger"
-                  onClick={() =>
-                    void save({ token: "" }, t.tokenRemoved)
-                  }
+                  onClick={() => void save({ token: "" }, t.tokenRemoved)}
                   title={t.removeToken}
                   aria-label={t.removeToken}
                 >
@@ -309,17 +351,15 @@ export function DiscordSettings({
           <Field
             id="discord-channel"
             label={t.channelId}
-            hint={
-              webhook
-                ? t.webhookHint
-                : t.channelHint
-            }
+            hint={webhook ? t.webhookHint : t.channelHint}
           >
             <Input
               id="discord-channel"
               dir="ltr"
               value={channelId}
-              onChange={(e) => setChannelId(e.target.value.replace(/\D/g, "").slice(0, 25))}
+              onChange={(e) =>
+                setChannelId(e.target.value.replace(/\D/g, "").slice(0, 25))
+              }
               placeholder="1234567890123456789"
               inputMode="numeric"
               className="font-mono"
@@ -344,10 +384,10 @@ export function DiscordSettings({
                     type="button"
                     onClick={() => setIntervalMin(String(p))}
                     className={cn(
-                      "rounded-md px-2 py-1 text-xs ring-1 transition-colors",
+                      "rounded-md px-2 py-1 text-xs border transition-colors",
                       Number(intervalMin) === p
-                        ? "bg-go/15 text-go ring-go/40"
-                        : "bg-panel2 text-mist ring-edge hover:text-chalk",
+                        ? "bg-go/15 text-go border border-go/40"
+                        : "bg-panel2 text-mist border border-edge hover:text-chalk",
                     )}
                   >
                     {formatDuration(p, "minute", locale)}
@@ -378,11 +418,7 @@ export function DiscordSettings({
             />
           </div>
 
-          <Field
-            id="discord-mention"
-            label={t.mention}
-            hint={t.mentionHint}
-          >
+          <Field id="discord-mention" label={t.mention} hint={t.mentionHint}>
             <Input
               id="discord-mention"
               dir="ltr"
@@ -408,12 +444,8 @@ export function DiscordSettings({
           </Field>
 
           <div className="flex flex-wrap items-center gap-2 border-t border-edge pt-4">
-            <Switch
-              checked={enabled}
-              onChange={setEnabled}
-              label={t.enable}
-            />
-            <span className="text-sm text-chalk/90">
+            <Switch checked={enabled} onChange={setEnabled} label={t.enable} />
+            <span className="text-sm text-chalk">
               {enabled ? ui.active : ui.inactive}
             </span>
             <div className="ms-auto flex flex-wrap gap-2">
@@ -421,11 +453,7 @@ export function DiscordSettings({
                 type="button"
                 onClick={saveAll}
                 disabled={busy !== null || !hydrated}
-                title={
-                  hydrated
-                    ? undefined
-                    : ui.loading
-                }
+                title={hydrated ? undefined : ui.loading}
               >
                 {busy === "save" ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -441,10 +469,10 @@ export function DiscordSettings({
             <p
               role="status"
               className={cn(
-                "rounded-lg p-3 text-xs ring-1 animate-fade-in",
+                "rounded-[var(--radius-control)] p-3 text-xs border animate-fade-in",
                 message.kind === "ok"
-                  ? "bg-go/10 text-go ring-go/25"
-                  : "bg-danger/10 text-danger ring-danger/25",
+                  ? "bg-go/10 text-go border border-go/25"
+                  : "bg-danger/10 text-danger border border-danger/25",
               )}
             >
               {message.text}
@@ -458,14 +486,18 @@ export function DiscordSettings({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Radio className="h-4 w-4 text-violet-300" />
+              <Radio className="h-4 w-4 text-grape" />
               {t.status}
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant={status.running ? "default" : "muted"}>
-                {status.running ? <PlugZap className="h-3 w-3" /> : <Plug className="h-3 w-3" />}
+                {status.running ? (
+                  <PlugZap className="h-3 w-3" />
+                ) : (
+                  <Plug className="h-3 w-3" />
+                )}
                 {status.running ? t.running : t.stopped}
               </Badge>
               <Badge variant={configured ? "sky" : "amber"}>
@@ -478,29 +510,39 @@ export function DiscordSettings({
               {status.bot.connected && (
                 <Badge variant="default">
                   <Check className="h-3 w-3" />
-                  {t.gatewayConnected}{status.bot.user && <>: <bdi>{status.bot.user}</bdi></>}
-                  {status.bot.latencyMs !== null ? ` · ${duration(status.bot.latencyMs)}` : ""}
+                  {t.gatewayConnected}
+                  {status.bot.user && (
+                    <>
+                      : <bdi>{status.bot.user}</bdi>
+                    </>
+                  )}
+                  {status.bot.latencyMs !== null
+                    ? ` · ${duration(status.bot.latencyMs)}`
+                    : ""}
                 </Badge>
               )}
             </div>
 
             <dl className="grid grid-cols-2 gap-2 text-sm">
               <Row label={t.nextPing}>
-                {status.nextRunAt ? formatRelativeTime(status.nextRunAt, locale) : "—"}
+                {status.nextRunAt
+                  ? formatRelativeTime(status.nextRunAt, locale)
+                  : "—"}
               </Row>
               <Row label={t.lastPing}>
-                {status.lastRunAt ? formatRelativeTime(status.lastRunAt, locale) : "—"}
+                {status.lastRunAt
+                  ? formatRelativeTime(status.lastRunAt, locale)
+                  : "—"}
               </Row>
-              <Row label={system.latency}>
-                {duration(status.lastLatencyMs)}
-              </Row>
+              <Row label={system.latency}>{duration(status.lastLatencyMs)}</Row>
               <Row label={system.uptime24}>
                 {status.uptime24h.uptimePct !== null
                   ? formatPercent(status.uptime24h.uptimePct, locale)
                   : "—"}
               </Row>
               <Row label={system.probes}>
-                {formatNumber(status.uptime24h.ok, locale)} / {formatNumber(status.uptime24h.total, locale)}
+                {formatNumber(status.uptime24h.ok, locale)} /{" "}
+                {formatNumber(status.uptime24h.total, locale)}
               </Row>
               <Row label={t.messagesSent}>
                 {formatNumber(status.messagesSent, locale)}
@@ -510,7 +552,7 @@ export function DiscordSettings({
             {statusError && (
               <p
                 role="status"
-                className="rounded-lg bg-amber/10 p-2.5 text-xs leading-relaxed text-amber ring-1 ring-amber/30"
+                className="rounded-[var(--radius-control)] bg-amber/10 p-2.5 text-xs leading-relaxed text-amber border border-amber/30"
               >
                 {statusError}
               </p>
@@ -519,17 +561,23 @@ export function DiscordSettings({
               <p className="text-xs text-amber">{t.unreachable}</p>
             )}
             {status.lastError && (
-              <div className="rounded-lg bg-danger/10 p-2.5 text-xs text-danger ring-1 ring-danger/25">
+              <div className="rounded-[var(--radius-control)] bg-danger/10 p-2.5 text-xs text-danger border border-danger/25">
                 <p>{t.monitorIssue}</p>
                 <details className="mt-2">
-                  <summary className="cursor-pointer">{staff.diagnostics}</summary>
-                  <code dir="auto" className="mt-2 block break-all">{status.lastError}</code>
+                  <summary className="cursor-pointer">
+                    {staff.diagnostics}
+                  </summary>
+                  <code dir="auto" className="mt-2 block break-all">
+                    {status.lastError}
+                  </code>
                 </details>
               </div>
             )}
             {status.startedAt && (
-              <p className="text-[11px] text-mist">
-                {fill(t.startedAt, { date: formatDateTime(status.startedAt, locale) })}
+              <p className="text-xs text-mist">
+                {fill(t.startedAt, {
+                  date: formatDateTime(status.startedAt, locale),
+                })}
               </p>
             )}
 
@@ -576,7 +624,9 @@ export function DiscordSettings({
               <Button
                 variant={status.running ? "danger" : "outline"}
                 size="sm"
-                onClick={() => void action(status.running ? "stop" : "start", ui.success)}
+                onClick={() =>
+                  void action(status.running ? "stop" : "start", ui.success)
+                }
                 disabled={busy !== null}
               >
                 {status.running ? t.stop : t.start}
@@ -624,7 +674,7 @@ function Field({
         {label}
       </Label>
       {children}
-      {hint && <p className="text-[11px] text-mist">{hint}</p>}
+      {hint && <p className="text-xs text-mist">{hint}</p>}
     </div>
   );
 }
@@ -643,23 +693,31 @@ function Toggle({
   return (
     <div
       className={cn(
-        "flex flex-col gap-1 rounded-xl p-3 ring-1 transition-colors",
-        checked ? "bg-go/5 ring-go/30" : "bg-panel2 ring-edge",
+        "flex flex-col gap-1 rounded-[var(--radius-panel)] p-3 border transition-colors",
+        checked
+          ? "bg-go/5 border border-go/30"
+          : "bg-panel2 border border-edge",
       )}
     >
       <span className="flex items-center gap-2">
         <Switch checked={checked} onChange={onChange} label={label} />
         <span className="text-xs font-medium text-chalk">{label}</span>
       </span>
-      <span className="text-[11px] leading-snug text-mist">{desc}</span>
+      <span className="text-xs leading-snug text-mist">{desc}</span>
     </div>
   );
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="rounded-lg bg-panel2 px-3 py-2 ring-1 ring-edge">
-      <dt className="text-[10px] uppercase tracking-wide text-mist">{label}</dt>
+    <div className="rounded-[var(--radius-control)] bg-panel2 px-3 py-2 border border-edge">
+      <dt className="text-2xs text-mist">{label}</dt>
       <dd className="text-sm text-chalk">{children}</dd>
     </div>
   );

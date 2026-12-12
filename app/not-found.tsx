@@ -15,11 +15,16 @@ export default async function NotFound() {
   const { t } = await getT();
 
   return (
-    <main className="mx-auto flex max-w-md flex-col items-center justify-center gap-5 px-4 py-32 text-center">
-      <p className="text-6xl font-bold text-gradient">404</p>
+    <main className="mx-auto flex max-w-md flex-col items-center justify-center gap-6 px-[var(--gutter)] py-32 text-center">
+      {/* Le numéro porte la page : il est le seul élément à l'échelle display. */}
+      <p className="font-display text-[clamp(3.5rem,10vw,6rem)] leading-none font-medium tracking-[-0.04em] text-go">
+        404
+      </p>
       <div>
-        <h1 className="text-xl font-semibold">{t.notFound.title}</h1>
-        <p className="mt-2 text-sm text-mist">{t.notFound.body}</p>
+        <h1 className="text-title">{t.notFound.title}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-mist">
+          {t.notFound.body}
+        </p>
       </div>
       <LocaleLink href="/" className={buttonVariants({})}>
         {t.notFound.back}

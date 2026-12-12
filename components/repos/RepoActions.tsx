@@ -5,11 +5,11 @@
  * description, supprimer.
  *
  * Garde-fous :
- *   - les boutons sont désactivés quand le jeton n'a pas les droits
- *     (`can.push` / `can.admin`) plutôt que d'échouer côté GitHub ;
- *   - la suppression exige de retaper `owner/repo`, et le bouton reste bloqué
- *     tant que la confirmation ne correspond pas exactement ;
- *   - toute action est tracée côté serveur dans le flux d'activité du staff.
+ * - les boutons sont désactivés quand le jeton n'a pas les droits
+ * (`can.push` / `can.admin`) plutôt que d'échouer côté GitHub ;
+ * - la suppression exige de retaper `owner/repo`, et le bouton reste bloqué
+ * tant que la confirmation ne correspond pas exactement ;
+ * - toute action est tracée côté serveur dans le flux d'activité du staff.
  */
 import { useState, type FormEvent } from "react";
 import {
@@ -48,9 +48,10 @@ export function RepoActions({
   const [name, setName] = useState(repo.name);
   const [description, setDescription] = useState(repo.description ?? "");
   const [busy, setBusy] = useState<"" | "patch" | "delete">("");
-  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
-    null,
-  );
+  const [feedback, setFeedback] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
   const [confirmText, setConfirmText] = useState("");
   const [showDelete, setShowDelete] = useState(false);
 
@@ -65,7 +66,9 @@ export function RepoActions({
     setFeedback(null);
     try {
       const res = await fetch(
-        localize(`/api/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}`),
+        localize(
+          `/api/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}`,
+        ),
         {
           method,
           headers: { "Content-Type": "application/json" },
@@ -77,7 +80,10 @@ export function RepoActions({
         error?: string;
       };
       if (!res.ok) {
-        setFeedback({ ok: false, text: data.error ?? fill(ui.httpError, { status: res.status }) });
+        setFeedback({
+          ok: false,
+          text: data.error ?? fill(ui.httpError, { status: res.status }),
+        });
         return;
       }
       if (method === "DELETE") {
@@ -106,7 +112,11 @@ export function RepoActions({
     }
     void call(
       "PATCH",
-      { name: next, description: description === (repo.description ?? "") ? undefined : description },
+      {
+        name: next,
+        description:
+          description === (repo.description ?? "") ? undefined : description,
+      },
       "patch",
     );
   }
@@ -115,20 +125,20 @@ export function RepoActions({
     name.trim() !== repo.name || description !== (repo.description ?? "");
 
   return (
-    <div className="space-y-3">
+    <div className="mt-4 flex flex-col gap-5 border-t border-edge pt-4">
       {/* ------------------------------------------------- renommer / décrire */}
-      <form
-        onSubmit={onSave}
-        className="rounded-xl bg-panel2/60 p-4 ring-1 ring-edge"
-      >
-        <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-mist">
-          <Pencil className="h-3.5 w-3.5" />
+      <form onSubmit={onSave}>
+        <h3 className="flex items-center gap-2 text-xs font-medium text-mist">
+          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
           {copy.editDetails}
         </h3>
 
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="repo-name" className="mb-1.5 block text-xs text-mist">
+            <label
+              htmlFor="repo-name"
+              className="mb-1.5 block text-xs text-mist"
+            >
               {ui.repoName}
             </label>
             <Input
@@ -140,14 +150,17 @@ export function RepoActions({
               spellCheck={false}
             />
             {name.trim() !== repo.name && (
-              <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-amber">
+              <p className="mt-1.5 flex items-start gap-1.5 text-xs text-amber">
                 <AlertTriangle className="mt-px h-3 w-3 shrink-0" />
                 {copy.renameWarning}
               </p>
             )}
           </div>
           <div>
-            <label htmlFor="repo-desc" className="mb-1.5 block text-xs text-mist">
+            <label
+              htmlFor="repo-desc"
+              className="mb-1.5 block text-xs text-mist"
+            >
               {ui.description}
             </label>
             <Input
@@ -162,7 +175,11 @@ export function RepoActions({
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Button type="submit" size="sm" disabled={!dirty || !repo.can.push || busy !== ""}>
+          <Button
+            type="submit"
+            size="sm"
+            disabled={!dirty || !repo.can.push || busy !== ""}
+          >
             {busy === "patch" ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
@@ -171,17 +188,15 @@ export function RepoActions({
             {ui.save}
           </Button>
           {!repo.can.push && (
-            <span className="text-[11px] text-mist">
-              {copy.readOnly}
-            </span>
+            <span className="text-xs text-mist">{copy.readOnly}</span>
           )}
         </div>
       </form>
 
       {/* ------------------------------------------------------- visibilité */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-panel2/60 p-4 ring-1 ring-edge">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-edge pt-4">
         <div>
-          <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-mist">
+          <h3 className="flex items-center gap-2 text-xs font-medium text-mist">
             {repo.private ? (
               <Lock className="h-3.5 w-3.5" />
             ) : (
@@ -190,7 +205,10 @@ export function RepoActions({
             {ui.visibility}
           </h3>
           <p className="mt-1 text-xs text-mist">
-            <strong className="text-chalk">{repo.private ? ui.private : ui.public}</strong>{" · "}
+            <strong className="text-chalk">
+              {repo.private ? ui.private : ui.public}
+            </strong>
+            {" · "}
             {repo.private ? copy.publicWarning : copy.privateWarning}
           </p>
         </div>
@@ -214,20 +232,18 @@ export function RepoActions({
       {/* --------------------------------------------------------- supprimer */}
       <div
         className={cn(
-          "rounded-xl p-4 ring-1 transition-colors",
-          showDelete ? "bg-danger/5 ring-danger/30" : "bg-panel2/60 ring-edge",
+          "border-t pt-4 transition-colors",
+          showDelete ? "border-danger/40" : "border-edge",
         )}
       >
         {!showDelete ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-mist">
-                <Trash2 className="h-3.5 w-3.5" />
+              <h3 className="flex items-center gap-2 text-xs font-medium text-mist">
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {copy.dangerZone}
               </h3>
-              <p className="mt-1 text-xs text-mist">
-                {copy.deleteWarning}
-              </p>
+              <p className="mt-1 text-xs text-mist">{copy.deleteWarning}</p>
             </div>
             <Button
               variant="outline"
@@ -266,7 +282,9 @@ export function RepoActions({
               <Button
                 variant="danger"
                 disabled={!confirmMatches || busy !== ""}
-                onClick={() => void call("DELETE", { confirm: confirmText }, "delete")}
+                onClick={() =>
+                  void call("DELETE", { confirm: confirmText }, "delete")
+                }
               >
                 {busy === "delete" ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -293,10 +311,10 @@ export function RepoActions({
       {feedback && (
         <p
           className={cn(
-            "flex items-center gap-2 rounded-lg px-3 py-2 text-xs ring-1",
+            "flex items-center gap-2 rounded-[var(--radius-control)] px-3 py-2 text-xs border",
             feedback.ok
-              ? "bg-go/10 text-go ring-go/30"
-              : "bg-danger/10 text-danger ring-danger/30",
+              ? "bg-go/10 text-go border border-go/30"
+              : "bg-danger/10 text-danger border border-danger/30",
           )}
         >
           {feedback.ok ? (
@@ -308,7 +326,7 @@ export function RepoActions({
         </p>
       )}
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-1.5 border-t border-edge pt-4">
         <Badge variant={repo.private ? "muted" : "sky"}>
           {repo.private ? ui.private : ui.public}
         </Badge>

@@ -3,7 +3,12 @@ import LocaleLink from "@/components/LocaleLink";
 import { ArrowRight, Check, Languages } from "lucide-react";
 import { getT } from "@/lib/i18n/server";
 import { DICTIONARIES } from "@/lib/i18n/dictionary";
-import { LOCALES, dirOf, localeDefinition, ogLocaleOf } from "@/lib/i18n/locales";
+import {
+  LOCALES,
+  dirOf,
+  localeDefinition,
+  ogLocaleOf,
+} from "@/lib/i18n/locales";
 import { localeSwitchPath } from "@/lib/i18n/navigation";
 import { fill, formatNumber } from "@/lib/i18n/format";
 import { languageLabeler } from "@/lib/i18n/search";
@@ -52,33 +57,31 @@ export default async function LanguagesPage() {
   });
 
   return (
-    <main className="relative flex-1 overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 hero-bg"
-      />
+    <main className="flex-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="animate-fade-up">
-          <h1 className="flex items-center gap-3 text-2xl font-semibold tracking-tight">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-go/10 text-go ring-1 ring-go/25">
-              <Languages className="h-5 w-5" />
-            </span>
+      <div className="mx-auto max-w-[var(--container-page)] px-[var(--gutter)] py-12 sm:py-16">
+        <div className="animate-fade-up section-head">
+          <h1 className="flex items-center gap-3">
+            <Languages className="h-6 w-6 text-go" aria-hidden="true" />
             {t.nav.language}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist">
+          <p className="mt-4 text-lead leading-relaxed text-mist">
             {t.home.statLanguagesSub}
           </p>
-          <p className="mt-2 font-mono text-xs text-go">
-            {formatNumber(LOCALES.length, locale)} · {fill(t.nav.languageCurrent, { name: localeDefinition(locale).nativeName })}
+          <p className="mt-2 text-sm text-go">
+            {formatNumber(LOCALES.length, locale)}
+            <span className="text-faint"> · </span>
+            {fill(t.nav.languageCurrent, {
+              name: localeDefinition(locale).nativeName,
+            })}
           </p>
         </div>
 
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {LOCALES.map((l) => {
             const dict = DICTIONARIES[l.code];
             const active = l.code === locale;
@@ -91,36 +94,36 @@ export default async function LanguagesPage() {
                   dir={l.dir}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "panel group flex h-full flex-col gap-2 p-4 transition-colors transition-transform duration-200 ease-out",
-                    active
-                      ? "border-go/40 bg-go/5 ring-1 ring-go/25"
-                      : "hover:-translate-y-0.5 hover:border-sky/30",
+                    "panel group flex h-full flex-col gap-2 p-4 transition-colors duration-150",
+                    active ? "border border-go/50" : "hover:border-edge2",
                   )}
                 >
                   <div className="flex items-center gap-2">
                     <span aria-hidden="true" className="text-xl leading-none">
                       {l.flag}
                     </span>
-                    <span className="flex-1 truncate font-semibold text-chalk">
+                    <span className="flex-1 truncate font-medium text-chalk">
                       {l.nativeName}
                     </span>
-                    <span className="font-mono text-[10px] uppercase text-mist">
-                      {l.code}
-                    </span>
+                    <span className="code text-faint">{l.code}</span>
                     {active && <Check className="h-4 w-4 shrink-0 text-go" />}
                   </div>
 
-                  <p lang={locale} dir={dirOf(locale)} className="flex flex-wrap items-center gap-2 text-xs text-mist/70">
+                  <p
+                    lang={locale}
+                    dir={dirOf(locale)}
+                    className="flex flex-wrap items-center gap-2 text-xs text-faint"
+                  >
                     <span>{languageName(l)}</span>
                     {l.dir === "rtl" && (
-                      <span className="rounded bg-panel2 px-1.5 py-0.5 text-[10px] text-sky">
+                      <span className="rounded-[var(--radius-tag)] border border-edge px-1.5 py-0.5 text-2xs text-mist">
                         {t.nav.rightToLeft}
                       </span>
                     )}
                   </p>
 
                   {/* Aperçu réel : le titre de la langue, pas une étiquette. */}
-                  <p className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-chalk/90">
+                  <p className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-chalk">
                     {dict.meta.title}
                   </p>
                   <p className="line-clamp-2 text-xs leading-relaxed text-mist">
@@ -138,7 +141,10 @@ export default async function LanguagesPage() {
         </ul>
 
         <div className="mt-10">
-          <LocaleLink href="/" className={cn(buttonVariants({ variant: "outline" }))}>
+          <LocaleLink
+            href="/"
+            className={cn(buttonVariants({ variant: "outline" }))}
+          >
             {t.notFound.back}
           </LocaleLink>
         </div>

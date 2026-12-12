@@ -182,7 +182,7 @@ export const pl: Dict = {
 
   importPage: {
     title: "Importuj archiwum",
-    dropTitle: "Przeciągnij tutaj archiwum, aby wypchnąć je na GitHub.",
+    dropTitle: "Wrzuć archiwum. Wyląduje na GitHubie.",
     lead: "Przeciągnij plik .rar, .zip lub .tar (także .tar.gz) z kodem. Zobaczysz pełny podgląd, zanim cokolwiek pójdzie na GitHuba.",
     browseLead:
       "Chcesz najpierw zobaczyć, co już masz na koncie? Przejrzyj swoje repozytoria i ich zawartość, nic nie wysyłając.",
@@ -201,7 +201,8 @@ export const pl: Dict = {
     uploading: "Wysyłanie archiwum… {progress}",
     keepOpen: "Nie zamykaj tej karty.",
     dropHint: "Przeciągnij archiwum tutaj lub kliknij, aby wybrać",
-    formatsHint: ".rar, .zip, .tar i .tar.gz — maks. {max} ({extract} rozpakowanych)",
+    chooseFile: "Wybierz plik",
+    formatsHint: ".rar, .zip, .tar i .tar.gz: maks. {max} ({extract} rozpakowanych)",
     errorFormat:
       "Nieobsługiwany format: akceptowane są tylko pliki .rar, .zip, .tar i .tar.gz.",
     errorEmpty: "Ten plik jest pusty.",

@@ -182,7 +182,7 @@ export const de: Dict = {
 
   importPage: {
     title: "Archiv importieren",
-    dropTitle: "Ziehe dein Archiv hierher, um es zu GitHub zu pushen.",
+    dropTitle: "Archiv ablegen. Fertig auf GitHub.",
     lead: "Lege eine .rar-, .zip- oder .tar-Datei (auch .tar.gz) mit deinem Code ab. Du siehst eine vollständige Vorschau, bevor etwas zu GitHub geht.",
     browseLead:
       "Du willst zuerst sehen, was schon in deinem Konto liegt? Durchstöbere deine Repositories und deren Inhalt, ohne etwas zu senden.",
@@ -201,7 +201,8 @@ export const de: Dict = {
     uploading: "Archiv wird gesendet… {progress}",
     keepOpen: "Schließe diesen Tab nicht.",
     dropHint: "Zieh dein Archiv hierher oder klicke zum Durchsuchen",
-    formatsHint: ".rar, .zip, .tar & .tar.gz — max. {max} ({extract} entpackt)",
+    chooseFile: "Datei auswählen",
+    formatsHint: ".rar, .zip, .tar & .tar.gz: max. {max} ({extract} entpackt)",
     errorFormat:
       "Nicht unterstütztes Format: nur .rar-, .zip-, .tar- und .tar.gz-Dateien werden akzeptiert.",
     errorEmpty: "Diese Datei ist leer.",

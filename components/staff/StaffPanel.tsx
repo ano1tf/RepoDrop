@@ -7,7 +7,14 @@
  */
 import { useState } from "react";
 import LocaleLink from "@/components/LocaleLink";
-import { Activity, ArrowLeft, Bot, Gauge, KeyRound, ShieldCheck } from "lucide-react";
+import {
+  Activity,
+  ArrowLeft,
+  Bot,
+  Gauge,
+  KeyRound,
+  ShieldCheck,
+} from "lucide-react";
 import { ActivityFeed } from "./ActivityFeed";
 import { DiscordSettings } from "./DiscordSettings";
 import { HealthPanel, type ConfigView } from "./HealthPanel";
@@ -16,7 +23,12 @@ import { Badge } from "@/components/ui/badge";
 import type { Dict } from "@/lib/i18n/types";
 import type { Locale } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";
-import type { ActivityResponse, StaffSettingsResponse, PingRow, UptimeStats } from "@/lib/staff-types";
+import type {
+  ActivityResponse,
+  StaffSettingsResponse,
+  PingRow,
+  UptimeStats,
+} from "@/lib/staff-types";
 
 const TABS = [
   { id: "activity", icon: Activity },
@@ -39,7 +51,22 @@ export function StaffPanel({
   login,
 }: {
   locale: Locale;
-  copy: Pick<Dict, "staff" | "ui" | "notFound" | "errors" | "activity" | "discord" | "system" | "nav"> & { refreshLabel: string; lastPush: string; repoCreated: string; archiveLimit: string };
+  copy: Pick<
+    Dict,
+    | "staff"
+    | "ui"
+    | "notFound"
+    | "errors"
+    | "activity"
+    | "discord"
+    | "system"
+    | "nav"
+  > & {
+    refreshLabel: string;
+    lastPush: string;
+    repoCreated: string;
+    archiveLimit: string;
+  };
   activity: ActivityResponse;
   settings: StaffSettingsResponse;
   pings: PingRow[];
@@ -55,14 +82,14 @@ export function StaffPanel({
       {/* ------------------------------------------------------------ en-tête */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-violet-500/15 text-violet-200 ring-1 ring-violet-400/30">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--radius-card)] bg-grape/12 text-grape border border-grape/40">
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">{copy.staff.title}</h1>
-            <p className="text-xs text-mist">
-              {copy.staff.lead}
-            </p>
+            <h1 className="text-xl font-semibold tracking-tight">
+              {copy.staff.title}
+            </h1>
+            <p className="text-xs text-mist">{copy.staff.lead}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -72,7 +99,7 @@ export function StaffPanel({
           </Badge>
           <LocaleLink
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-mist ring-1 ring-edge transition-colors hover:text-chalk"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-3 py-1.5 text-xs text-mist border border-edge transition-colors hover:text-chalk"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {copy.notFound.back}
@@ -81,7 +108,7 @@ export function StaffPanel({
       </div>
 
       {/* -------------------------------------------------------------- onglets */}
-      <div className="mb-5 flex flex-wrap gap-1 rounded-xl bg-panel p-1 ring-1 ring-edge">
+      <div className="mb-5 flex flex-wrap gap-1 rounded-[var(--radius-panel)] bg-panel p-1 border border-edge">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -89,9 +116,9 @@ export function StaffPanel({
             onClick={() => setTab(t.id)}
             aria-pressed={tab === t.id}
             className={cn(
-              "inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+              "inline-flex flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] px-4 py-2 text-sm font-medium transition-colors",
               tab === t.id
-                ? "bg-violet-500/15 text-violet-100 ring-1 ring-violet-400/30"
+                ? "bg-grape/12 text-chalk border border-grape/40"
                 : "text-mist hover:bg-panel2 hover:text-chalk",
             )}
           >
@@ -102,11 +129,23 @@ export function StaffPanel({
       </div>
 
       <div className="animate-fade-in" key={tab}>
-        {tab === "activity" && <ActivityFeed initial={activity} locale={locale} copy={copy} />}
-        {tab === "discord" && <DiscordSettings initial={settings} locale={locale} copy={copy} />}
-        {tab === "security" && <StaffPassword initial={security} locale={locale} copy={copy} />}
+        {tab === "activity" && (
+          <ActivityFeed initial={activity} locale={locale} copy={copy} />
+        )}
+        {tab === "discord" && (
+          <DiscordSettings initial={settings} locale={locale} copy={copy} />
+        )}
+        {tab === "security" && (
+          <StaffPassword initial={security} locale={locale} copy={copy} />
+        )}
         {tab === "system" && (
-          <HealthPanel pings={pings} uptime={uptime} configView={configView} locale={locale} copy={copy} />
+          <HealthPanel
+            pings={pings}
+            uptime={uptime}
+            configView={configView}
+            locale={locale}
+            copy={copy}
+          />
         )}
       </div>
     </main>

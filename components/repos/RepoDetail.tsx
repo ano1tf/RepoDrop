@@ -30,20 +30,49 @@ import { Badge } from "@/components/ui/badge";
 import { RepoActions } from "./RepoActions";
 import { cn } from "@/lib/utils";
 import { useLocalizedPath } from "@/components/LocaleLink";
-import { fill, formatBytes, formatNumber, formatRelativeTime } from "@/lib/i18n/format";
+import {
+  fill,
+  formatBytes,
+  formatNumber,
+  formatRelativeTime,
+} from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dict } from "@/lib/i18n/types";
-import type { BlobView, Branch, RepoSummary, TreeEntry } from "@/lib/repo-types";
+import type {
+  BlobView,
+  Branch,
+  RepoSummary,
+  TreeEntry,
+} from "@/lib/repo-types";
 import type { RepoView } from "@/lib/repo-view";
 
 /** Icône selon l'extension, pour repérer vite le type de fichier. */
 function iconFor(name: string) {
   const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
-  if (["ts", "tsx", "js", "jsx", "mjs", "cjs", "py", "rb", "go", "rs", "java", "php", "c", "cpp", "cs", "sh"].includes(ext)) {
-    return <FileCode className="h-4 w-4 shrink-0 text-sky/80" />;
+  if (
+    [
+      "ts",
+      "tsx",
+      "js",
+      "jsx",
+      "mjs",
+      "cjs",
+      "py",
+      "rb",
+      "go",
+      "rs",
+      "java",
+      "php",
+      "c",
+      "cpp",
+      "cs",
+      "sh",
+    ].includes(ext)
+  ) {
+    return <FileCode className="h-4 w-4 shrink-0 text-mist" />;
   }
   if (["md", "txt", "rst", "adoc"].includes(ext)) {
-    return <FileText className="h-4 w-4 shrink-0 text-go/80" />;
+    return <FileText className="h-4 w-4 shrink-0 text-mist" />;
   }
   return <FileIcon className="h-4 w-4 shrink-0 text-mist" />;
 }
@@ -100,7 +129,9 @@ export function RepoDetail({
     (async () => {
       try {
         const res = await fetch(
-          localize(`/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`),
+          localize(
+            `/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`,
+          ),
           { cache: "no-store" },
         );
         const data = (await res.json().catch(() => ({}))) as {
@@ -120,10 +151,14 @@ export function RepoDetail({
         if (!view.ref) onViewChange({ ref: data.repo.default_branch });
 
         const br = await fetch(
-          localize(`/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/branches`),
+          localize(
+            `/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/branches`,
+          ),
           { cache: "no-store" },
         );
-        const brData = (await br.json().catch(() => ({}))) as { branches?: Branch[] };
+        const brData = (await br.json().catch(() => ({}))) as {
+          branches?: Branch[];
+        };
         if (!cancelled && br.ok) setBranches(brData.branches ?? []);
       } catch {
         if (!cancelled) setError(ui.offline);
@@ -148,7 +183,9 @@ export function RepoDetail({
         if (nextPath) qs.set("path", nextPath);
         if (nextRef) qs.set("ref", nextRef);
         const res = await fetch(
-          localize(`/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/tree?${qs}`),
+          localize(
+            `/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/tree?${qs}`,
+          ),
           { cache: "no-store" },
         );
         const data = (await res.json().catch(() => ({}))) as {
@@ -195,7 +232,9 @@ export function RepoDetail({
     (async () => {
       try {
         const res = await fetch(
-          localize(`/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/blob?${qs}`),
+          localize(
+            `/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/blob?${qs}`,
+          ),
           { cache: "no-store" },
         );
         const data = (await res.json().catch(() => ({}))) as {
@@ -249,7 +288,7 @@ export function RepoDetail({
 
   if (loading && !repo) {
     return (
-      <div className="flex items-center gap-3 rounded-2xl bg-panel p-8 text-sm text-mist ring-1 ring-edge">
+      <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-panel p-8 text-sm text-mist border border-edge">
         <Loader2 className="h-4 w-4 animate-spin" />
         {ui.loading}
       </div>
@@ -258,7 +297,7 @@ export function RepoDetail({
 
   if (!repo) {
     return (
-      <div className="rounded-2xl bg-panel p-6 ring-1 ring-edge">
+      <div className="rounded-[var(--radius-card)] bg-panel p-6 border border-edge">
         <p className="text-sm text-danger">{error || copy.inaccessible}</p>
         <Button variant="outline" size="sm" className="mt-4" onClick={onBack}>
           <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
@@ -271,7 +310,7 @@ export function RepoDetail({
   return (
     <div className="space-y-4">
       {/* -------------------------------------------------------- en-tête */}
-      <div className="rounded-2xl bg-panel p-4 shadow-panel ring-1 ring-edge sm:p-5">
+      <div className="rounded-[var(--radius-card)] bg-panel p-4 border border-edge sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -280,11 +319,16 @@ export function RepoDetail({
                 {copy.backToList}
               </Button>
               <h2 className="truncate text-lg font-semibold tracking-tight">
-                <bdi dir="ltr"><span className="text-mist">{repo.owner}/</span>{repo.name}</bdi>
+                <bdi dir="ltr">
+                  <span className="text-mist">{repo.owner}/</span>
+                  {repo.name}
+                </bdi>
               </h2>
             </div>
             {repo.description && (
-              <p className="mt-2 text-sm text-mist" dir="auto">{repo.description}</p>
+              <p className="mt-2 text-sm text-mist" dir="auto">
+                {repo.description}
+              </p>
             )}
             <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-mist">
               <Badge variant={repo.private ? "muted" : "sky"}>
@@ -295,56 +339,70 @@ export function RepoDetail({
               {repo.fork && <Badge variant="muted">{ui.fork}</Badge>}
               <span>{formatBytes(repo.size * 1024, locale)}</span>
               {repo.pushed_at && (
-                <span>· {fill(copy.lastPush, { time: formatRelativeTime(Date.parse(repo.pushed_at), locale) })}</span>
+                <span>
+                  ·{" "}
+                  {fill(copy.lastPush, {
+                    time: formatRelativeTime(
+                      Date.parse(repo.pushed_at),
+                      locale,
+                    ),
+                  })}
+                </span>
               )}
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {branches.length > 0 && (
-              <label className="flex items-center gap-1.5 rounded-lg bg-panel2 px-2.5 py-1.5 text-xs ring-1 ring-edge">
+              <label className="flex items-center gap-1.5 rounded-[var(--radius-control)] bg-panel2 px-2.5 py-1.5 text-xs border border-edge">
                 <GitBranch className="h-3.5 w-3.5 text-go" />
                 <select
                   value={activeRef}
                   aria-label={ui.branch}
                   onChange={(e) =>
-                    onViewChange({ ref: e.target.value, path: "", file: "" }, true)
+                    onViewChange(
+                      { ref: e.target.value, path: "", file: "" },
+                      true,
+                    )
                   }
                   className="max-w-[12rem] truncate bg-transparent text-chalk outline-none"
                 >
                   {branches.map((b) => (
                     <option key={b.name} value={b.name} className="bg-panel">
-                      {b.protected ? fill(copy.protected, { branch: b.name }) : b.name}
+                      {b.protected
+                        ? fill(copy.protected, { branch: b.name })
+                        : b.name}
                     </option>
                   ))}
                 </select>
               </label>
             )}
             {/*
-              Téléchargement de l'archive du dépôt : simple lien, donc c'est le
-              navigateur qui suit la progression et enregistre le fichier.
-              `ref` suit le sélecteur de branche courant.
-            */}
+ Téléchargement de l'archive du dépôt : simple lien, donc c'est le
+ navigateur qui suit la progression et enregistre le fichier.
+ `ref` suit le sélecteur de branche courant.
+ */}
             {(["zip", "tar.gz"] as const).map((fmt) => (
               <a
                 key={fmt}
-                href={localize(`/api/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(
-                  repo.name,
-                )}/archive?format=${encodeURIComponent(fmt)}${
-                  activeRef ? `&ref=${encodeURIComponent(activeRef)}` : ""
-                }`)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-panel2 px-3 py-1.5 text-xs text-chalk ring-1 ring-edge transition-colors hover:bg-edge/60"
+                href={localize(
+                  `/api/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(
+                    repo.name,
+                  )}/archive?format=${encodeURIComponent(fmt)}${
+                    activeRef ? `&ref=${encodeURIComponent(activeRef)}` : ""
+                  }`,
+                )}
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-panel2 px-3 py-1.5 text-xs text-chalk border border-edge transition-colors hover:bg-edge/60"
                 title={fill(ui.downloadFormat, { format: fmt })}
               >
-                <Download className="h-3.5 w-3.5 text-go" />
-                .{fmt}
+                <Download className="h-3.5 w-3.5 text-go" />.{fmt}
               </a>
             ))}
             <a
               href={repo.html_url}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-mist ring-1 ring-edge transition-colors hover:text-chalk"
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-3 py-1.5 text-xs text-mist border border-edge transition-colors hover:text-chalk"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               GitHub
@@ -361,7 +419,7 @@ export function RepoDetail({
         </div>
 
         {showActions && (
-          <div className="mt-4 border-t border-edge/60 pt-4">
+          <div className="mt-4">
             <RepoActions
               repo={repo}
               copy={copy}
@@ -377,7 +435,7 @@ export function RepoDetail({
       </div>
 
       {error && (
-        <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger ring-1 ring-danger/30">
+        <p className="rounded-[var(--radius-control)] bg-danger/10 px-3 py-2 text-xs text-danger border border-danger/30">
           {error}
         </p>
       )}
@@ -399,7 +457,7 @@ export function RepoDetail({
           const last = i === crumbs.length - 1;
           return (
             <span key={target} className="flex items-center gap-1">
-              <ChevronRight className="h-3 w-3 text-mist/60 rtl:rotate-180" />
+              <ChevronRight className="h-3 w-3 text-faint rtl:rotate-180" />
               <button
                 type="button"
                 onClick={() => navigatePath(target)}
@@ -428,13 +486,19 @@ export function RepoDetail({
       {/* -------------------------------------------------------- contenu */}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         {/* ------------------------------------------------ arborescence */}
-        <section className="overflow-hidden rounded-2xl bg-panel ring-1 ring-edge">
-          <header className="flex items-center justify-between gap-2 border-b border-edge/60 px-4 py-2.5 text-xs text-mist">
+        <section className="overflow-hidden rounded-[var(--radius-card)] bg-panel border border-edge">
+          <header className="flex items-center justify-between gap-2 border-b border-edge px-4 py-2.5 text-xs text-mist">
             <span className="flex items-center gap-2">
               <Folder className="h-3.5 w-3.5 text-go/80" />
               {path ? <bdi>{path}</bdi> : copy.root}
             </span>
-            <span>{entries ? fill(copy.entries, { count: formatNumber(entries.length, locale) }) : "…"}</span>
+            <span>
+              {entries
+                ? fill(copy.entries, {
+                    count: formatNumber(entries.length, locale),
+                  })
+                : "…"}
+            </span>
           </header>
 
           {loading ? (
@@ -443,11 +507,9 @@ export function RepoDetail({
               {ui.loading}
             </p>
           ) : empty && !file ? (
-            <p className="px-4 py-8 text-sm text-mist">
-              {copy.emptyTree}
-            </p>
+            <p className="px-4 py-8 text-sm text-mist">{copy.emptyTree}</p>
           ) : (
-            <ul className="max-h-[32rem] divide-y divide-edge/40 overflow-y-auto">
+            <ul className="max-h-[32rem] divide-y divide-edge overflow-y-auto">
               {(entries ?? []).map((entry) => {
                 const isDir = entry.type === "dir";
                 const active = file?.path === entry.path;
@@ -455,19 +517,25 @@ export function RepoDetail({
                   <li key={entry.path}>
                     <button
                       type="button"
-                      onClick={() => (isDir ? navigatePath(entry.path) : openFile(entry))}
+                      onClick={() =>
+                        isDir ? navigatePath(entry.path) : openFile(entry)
+                      }
                       className={cn(
-                        "flex w-full items-center gap-2.5 px-4 py-2 text-start text-sm transition-colors",
-                        active ? "bg-go/10 text-chalk" : "text-mist hover:bg-panel2 hover:text-chalk",
+                        "flex w-full items-center gap-2.5 py-2 pe-4 ps-4 text-start text-sm transition-colors",
+                        active
+                          ? "border-s-2 border-s-go bg-go/[0.07] text-chalk"
+                          : "text-mist hover:bg-panel2 hover:text-chalk",
                       )}
                     >
                       {isDir ? (
-                        <Folder className="h-4 w-4 shrink-0 text-go/80" />
+                        <Folder className="h-4 w-4 shrink-0 text-mist" />
                       ) : (
                         iconFor(entry.name)
                       )}
-                      <span className="truncate"><bdi>{entry.name}</bdi></span>
-                      <span className="ms-auto shrink-0 text-[11px] text-mist/70">
+                      <span className="truncate">
+                        <bdi>{entry.name}</bdi>
+                      </span>
+                      <span className="ms-auto shrink-0 text-xs text-faint">
                         {isDir ? "" : formatBytes(entry.size, locale)}
                       </span>
                     </button>
@@ -479,27 +547,33 @@ export function RepoDetail({
         </section>
 
         {/* ------------------------------------------------------ aperçu */}
-        <section className="overflow-hidden rounded-2xl bg-panel ring-1 ring-edge">
+        <section className="overflow-hidden rounded-[var(--radius-card)] bg-panel border border-edge">
           {!file ? (
             <p className="px-4 py-10 text-center text-sm text-mist">
-              {fileLoading
-                ? ui.loading
-                : copy.selectFile}
+              {fileLoading ? ui.loading : copy.selectFile}
             </p>
           ) : (
             <>
-              <header className="flex flex-wrap items-center justify-between gap-2 border-b border-edge/60 px-4 py-2.5">
+              <header className="flex flex-wrap items-center justify-between gap-2 border-b border-edge px-4 py-2.5">
                 <div className="min-w-0">
-                  <p className="truncate font-mono text-xs text-chalk"><bdi>{file.path}</bdi></p>
-                  <p className="mt-0.5 text-[11px] text-mist">
+                  <p className="code truncate text-chalk">
+                    <bdi>{file.path}</bdi>
+                  </p>
+                  <p className="mt-0.5 text-xs text-mist">
                     {formatBytes(file.size, locale)}
-                    {file.lines > 0 ? ` · ${fill(copy.lines, { count: formatNumber(file.lines, locale) })}` : ""}
+                    {file.lines > 0
+                      ? ` · ${fill(copy.lines, { count: formatNumber(file.lines, locale) })}`
+                      : ""}
                     {file.language !== "text" ? ` · ${file.language}` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
                   {!file.tooBig && !file.binary && (
-                    <Button variant="ghost" size="sm" onClick={() => void copyContent()}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => void copyContent()}
+                    >
                       {copied ? (
                         <Link2 className="h-3.5 w-3.5 text-go" />
                       ) : (
@@ -512,9 +586,9 @@ export function RepoDetail({
                     href={file.html_url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-mist ring-1 ring-edge transition-colors hover:text-chalk"
+                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] px-2.5 py-1.5 text-xs text-mist border border-edge transition-colors hover:text-chalk"
                   >
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     GitHub
                   </a>
                 </div>
@@ -522,14 +596,21 @@ export function RepoDetail({
 
               {file.tooBig ? (
                 <p className="px-4 py-10 text-center text-sm text-mist">
-                  {fill(copy.fileTooBig, { size: formatBytes(file.size, locale) })}
+                  {fill(copy.fileTooBig, {
+                    size: formatBytes(file.size, locale),
+                  })}
                 </p>
               ) : file.binary ? (
                 <p className="px-4 py-10 text-center text-sm text-mist">
-                  {fill(copy.binaryFile, { size: formatBytes(file.size, locale) })}
+                  {fill(copy.binaryFile, {
+                    size: formatBytes(file.size, locale),
+                  })}
                 </p>
               ) : (
-                <pre dir="ltr" className="max-h-[32rem] overflow-auto bg-ink/60 p-4 font-mono text-[11.5px] leading-relaxed text-chalk/90">
+                <pre
+                  dir="ltr"
+                  className="code max-h-[32rem] overflow-auto bg-ink2 p-4 leading-relaxed text-chalk"
+                >
                   <code>{file.content}</code>
                 </pre>
               )}

@@ -182,7 +182,7 @@ export const tr: Dict = {
 
   importPage: {
     title: "Arşiv aktar",
-    dropTitle: "Arşivinizi buraya sürükleyin, GitHub'a gönderin.",
+    dropTitle: "Arşivi bırakın. GitHub'a taşınsın.",
     lead: "Kodunuzu içeren bir .rar, .zip veya .tar (aynı zamanda .tar.gz) dosyasını bırakın. GitHub'a herhangi bir gönderimden önce tam bir önizleme göreceksiniz.",
     browseLead:
       "Önce hesabınızda ne olduğuna bakmak ister misiniz? Hiçbir şey göndermeden depolarınızı ve içeriklerini gezin.",
@@ -201,7 +201,8 @@ export const tr: Dict = {
     uploading: "Arşiv gönderiliyor… {progress}",
     keepOpen: "Bu sekmeyi kapatmayın.",
     dropHint: "Arşivinizi buraya sürükleyin veya göz atmak için tıklayın",
-    formatsHint: ".rar, .zip, .tar ve .tar.gz — en fazla {max} ({extract} açılmış)",
+    chooseFile: "Dosya seç",
+    formatsHint: ".rar, .zip, .tar ve .tar.gz: en fazla {max} ({extract} açılmış)",
     errorFormat:
       "Desteklenmeyen biçim: yalnızca .rar, .zip, .tar ve .tar.gz dosyaları kabul edilir.",
     errorEmpty: "Bu dosya boş.",

@@ -1,56 +1,169 @@
+/* Hallmark · v2.0.0 · theme: custom (deal: lime on pine, a shop-floor workbench) · genre: modern-minimal · shape: app screen · job: import an archive · hero: stage · nav: edge-aligned wordmark and one action · footer: colophon mast over three quiet columns · posture: restrained · accent: brand lime, hue 122 · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: R, dropped every bloom, every glow, every gradient, the tracked-caps labels and the decorative window chrome the first pass shipped */
+/*
+ * RepoDrop — le système visuel.
+ *
+ * Trois idées, tenues partout :
+ *
+ *   1. **Le papier est un vert de pin, pas un gris.** Les neutres dérivent tous
+ *      de #0F1A14 (teinte 160, chroma 0,004 à 0,020) : aucune surface ne peut
+ *      ainsi glisser vers le gris « outil pour développeurs » par défaut.
+ *
+ *   2. **La profondeur est une échelle de clarté.** Une carte est plus claire
+ *      que le fond, jamais plus sombre (elle lirait comme un trou) ; le relief
+ *      vient d'un filet d'un pixel et d'une ombre unique à décalage. Aucun halo,
+ *      aucune orbe floue, aucun texte en dégradé : c'est la ligne de partage
+ *      entre un écran composé et un écran généré.
+ *
+ *   3. **Le citron vert est un signal, pas un fond.** Il désigne ce qu'on fait :
+ *      l'action principale, le focus, la jauge, l'élément actif. Il reste sous
+ *      5 % de chaque écran. Le vert-de-gris dit « poussé », le vermillon dit
+ *      « refusé », l'ambre dit « attention ». Rien d'autre n'est coloré.
+ *
+ * Tout est écrit en oklch : teinte constante, clarté perceptuelle, chroma
+ * maîtrisé. Un littéral de couleur hors de ce bloc est un défaut.
+ */
+
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 
-/* ------------------------------------------------------------------ thème */
 @theme {
-  /* Fonds */
-  --color-ink: #080b12; /* fond de page */
-  --color-ink2: #0b0f18; /* fond alternatif (sections) */
-  --color-panel: #10141f; /* cartes */
-  --color-panel2: #171d2c; /* panneaux imbriqués */
-  --color-edge: #232a3b; /* bordures */
-  --color-edge2: #2f3950; /* bordures marquées */
+  /* --------------------------------------------------------------- surfaces
+   * Escalier de clarté : 20,5 % → 22,5 % → 26 % → 30 %. Chaque marche est
+   * visible à l'œil nu, aucune n'est un gris neutre.
+   */
+  --color-ink: oklch(0.205 0.02 160); /* #0F1A14 — le fond de page */
+  --color-ink2: oklch(0.226 0.02 160); /* bande alternée */
+  --color-panel: oklch(0.258 0.019 160); /* carte */
+  --color-panel2: oklch(0.298 0.018 160); /* puits, champ, ligne active */
+  --color-edge: oklch(0.36 0.016 160); /* filet standard, 1 px */
+  --color-edge2: oklch(0.455 0.016 160); /* filet au survol, élément actif */
 
-  /* Texte */
-  --color-chalk: #e7ecf5;
-  --color-mist: #93a0b4;
+  /* ------------------------------------------------------------------ encre
+   * Sur un vert sombre, on ne va jamais au blanc pur : 97 % de clarté suffit
+   * et le papier garde sa température.
+   */
+  --color-chalk: oklch(0.968 0.008 150); /* titres et texte principal */
+  --color-mist: oklch(0.79 0.014 155); /* texte secondaire, ≥ 4,5:1 */
+  --color-faint: oklch(0.672 0.014 155); /* méta et légendes, ≥ 4,5:1 */
 
-  /* Accents */
-  --color-go: #34d399; /* vert : push, succès */
-  --color-godim: #0e9f6e;
-  --color-sky: #38bdf8; /* bleu : info, liens */
-  --color-amber: #fbbf24; /* avertissements */
-  --color-danger: #f87171; /* erreurs */
-  --color-grape: #a78bfa; /* violet : staff */
+  /* ---------------------------------------------------------------- signaux
+   * L'accent de marque : #C8F135. Le citron vert est très clair (89,8 %), donc
+   * l'encre posée dessus est sombre, jamais blanche.
+   */
+  --color-go: oklch(0.898 0.203 121.8); /* #C8F135 */
+  --color-godeep: oklch(0.836 0.196 122.3); /* #B4DC22 — survol de l'action */
+  --color-onaccent: oklch(0.205 0.02 160); /* l'encre SUR le citron vert */
 
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
+  /* Vert-de-gris : l'import réussi, le commit poussé. Jamais un second vert
+   * décoratif — il ne sert qu'à un état. */
+  --color-sky: oklch(0.79 0.119 169.5); /* #5FD3AE */
+  --color-onpatina: oklch(0.205 0.02 160);
+
+  /* Avertissement et erreur, alignés sur la même famille de chroma. */
+  --color-amber: oklch(0.845 0.135 78);
+  --color-danger: oklch(0.706 0.157 28);
+  /* L'espace personnel (staff) : une seule teinte froide, réservée à lui. */
+  --color-grape: oklch(0.752 0.094 300);
+
+  /* ------------------------------------------------------------------- type
+   * Deux familles et demie, chacune avec un seul métier :
+   *   · Bricolage Grotesque — titres. Variable, expressive, dessinée à la main :
+   *     elle donne le caractère que le grotesque système ne donnera jamais.
+   *   · Hanken Grotesk — texte d'interface et corps de page.
+   *   · JetBrains Mono — code, noms de fichiers, chiffres de mesure. Jamais un
+   *     libellé : le mono en costume est le tic le plus visible d'une UI IA.
+   */
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque Variable", "Hanken Grotesk Variable", ui-sans-serif,
+    sans-serif;
   --font-mono:
-    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
-    monospace;
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
-  /* Ombres */
-  --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.9);
-  --shadow-glow: 0 0 40px -12px rgba(52, 211, 153, 0.45);
+  /* ---------------------------------------------------------------- échelle
+   * Un pas de 1,25 sur 16 px, avec des valeurs nommées par leur rôle.
+   */
+  --text-3xs: 0.625rem; /* 10 px — pastilles internes seulement */
+  --text-2xs: 0.6875rem; /* 11 px — méta dense */
+  --text-xs: 0.75rem; /* 12 px — légendes */
+  --text-sm: 0.8125rem; /* 13 px — libellés, texte d'interface */
+  --text-md: 0.9375rem; /* 15 px — texte courant d'interface */
+  --text-base: 1rem; /* 16 px — corps de page, minimum */
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.1875rem);
+  --text-title: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+  --text-section: clamp(1.5rem, 1.24rem + 1.3vw, 2.125rem);
+  --text-display-s: clamp(2rem, 1.5rem + 2.4vw, 3.125rem);
+  --text-display: clamp(2.5rem, 1.65rem + 3.8vw, 4.5rem);
 
-  --animate-fade-up: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-fade-in: fade-in 0.4s ease-out both;
-  --animate-shimmer: shimmer 1.6s linear infinite;
-  --animate-indeterminate: indeterminate 1.4s linear infinite;
-  --animate-aurora: aurora 18s ease-in-out infinite alternate;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
-  --animate-spin-slow: spin 14s linear infinite;
+  /* ------------------------------------------------------------------ rythme
+   * Une seule échelle d'espacement (4 px), utilisée par les utilities et les
+   * composants. Un littéral de marge hors de cette échelle est un nudge optique
+   * assumé, jamais une valeur au hasard.
+   */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
 
-  /* Courbes d'easing fortes (standards design engineering). */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Conteneur et gouttière : 1280 px de contenu, gouttières qui grandissent
+   * au-delà de 1440 — le conteneur, lui, ne bouge plus. */
+  --container-page: 76rem;
+  --gutter: clamp(1rem, 0.4rem + 3vw, 4rem);
+
+  /* Rythme vertical : deux marches, alternées. Jamais la même partout. */
+  --section-gap-s: clamp(3.5rem, 2rem + 6vw, 6rem);
+  --section-gap: clamp(5rem, 3rem + 8vw, 8.5rem);
+
+  /* ------------------------------------------------------------------ formes
+   * Un rayon par niveau, concentriques (interne = externe − padding). Aucune
+   * pilule : le rayon maximal de tout le site est 14 px, ce qui distingue
+   * RepoDrop de la soupe de pilules arrondies.
+   */
+  --radius-card: 0.875rem; /* 14 px */
+  --radius-panel: 0.625rem; /* 10 px */
+  --radius-control: 0.5625rem; /* 9 px */
+  --radius-tag: 0.375rem; /* 6 px */
+
+  /* ------------------------------------------------------------------ ombre
+   * Une seule ombre dans tout le système, avec décalage et flou doux. Une
+   * lueur colorée à décalage nul n'est pas une ombre, c'est un décor.
+   */
+  --shadow-raised:
+    0 1px 2px oklch(0.14 0.02 160 / 0.45),
+    0 10px 28px -14px oklch(0.12 0.02 160 / 0.6);
+  --shadow-overlay: 0 28px 56px -26px oklch(0.1 0.02 160 / 0.85);
+
+  /* -------------------------------------------------------------- mouvement
+   * Une courbe d'arrivée, une de sortie, une de bascule. Trois durées.
+   */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 380ms;
+  /* Le même échelon, exposé sous le nom que Tailwind lit : `duration-150`
+     devient alors possible sans littéral arbitraire. */
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+
+  --animate-fade-up: fade-up 0.5s var(--ease-out) both;
+  --animate-fade-in: fade-in 0.35s var(--ease-out) both;
+  --animate-indeterminate: indeterminate 1.4s var(--ease-in-out) infinite;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -65,14 +178,6 @@
       opacity: 1;
     }
   }
-  @keyframes shimmer {
-    from {
-      background-position: -200% 0;
-    }
-    to {
-      background-position: 200% 0;
-    }
-  }
   @keyframes indeterminate {
     0% {
       transform: translateX(-100%);
@@ -81,80 +186,85 @@
       transform: translateX(320%);
     }
   }
-  /* Halos du hero qui dérivent lentement. */
-  @keyframes aurora {
-    0% {
-      transform: translate3d(-4%, -2%, 0) scale(1);
-      opacity: 0.75;
-    }
-    50% {
-      transform: translate3d(3%, 4%, 0) scale(1.12);
-      opacity: 1;
-    }
-    100% {
-      transform: translate3d(-2%, 2%, 0) scale(1.04);
-      opacity: 0.8;
-    }
-  }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-  @keyframes pulse-ring {
-    0% {
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35);
-    }
-    70% {
-      box-shadow: 0 0 0 12px rgba(52, 211, 153, 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
-    }
-  }
 }
 
+/* -------------------------------------------------------------------- base */
 @layer base {
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    /* Supprime le flash gris/bleu sur tap : le signal « site web » le plus
-       fort sur mobile. Chaque élément cliquable doit avoir son propre
-       :active (voir règles plus bas). */
+    /* Rien ne déborde horizontalement, sans casser `sticky` (contrairement à
+     * `hidden`). Les deux éléments le portent. */
+    overflow-x: clip;
+    scroll-padding-top: 5.5rem;
     -webkit-tap-highlight-color: transparent;
   }
   body {
+    overflow-x: clip;
     background-color: var(--color-ink);
     color: var(--color-chalk);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    /* Jamais de gras ou d'italique synthétiques : les fontes ont leurs
+     * vraies graisses. */
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  /* Pull-to-refresh ne détourne pas le scroll de la page. */
   html,
   body {
     overscroll-behavior: none;
   }
-  /* Tap instantané : pas de délai de 300ms ni de double-tap zoom. */
+
+  /* Titres : la famille d'affichage, une seule graisse par niveau, une seule
+   * couleur. `balance` évite la ligne orpheline ; `break-word` évite le
+   * débordement dans un conteneur étroit. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-chalk);
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+    line-height: 1.12;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  h1 {
+    font-size: var(--text-display);
+    font-weight: 500;
+    letter-spacing: -0.033em;
+    line-height: 1.02;
+  }
+  h2 {
+    font-size: var(--text-section);
+    line-height: 1.1;
+    letter-spacing: -0.026em;
+  }
+  h3 {
+    font-size: var(--text-title);
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.22;
+  }
+  p {
+    text-wrap: pretty;
+    max-width: 68ch;
+  }
+
+  /* Tap instantané ; pas de sélection accidentelle sur les contrôles. */
   button,
   a,
   [role="button"],
   summary {
     touch-action: manipulation;
-  }
-  /* Long-press ne sélectionne pas le texte des éléments interactifs. */
-  button,
-  a,
-  [role="button"],
-  summary {
     -webkit-user-select: none;
     user-select: none;
   }
-  /* iOS ne zoome pas la page sur focus d'un input < 16px (piège classique). */
+  /* iOS ne zoome pas au focus d'un champ sous 16 px. */
   @media (pointer: coarse) {
     input,
     textarea,
@@ -162,41 +272,28 @@
       font-size: 16px;
     }
   }
-  /* Mouvement réduit : animations décoratives coupées, entrées raccourcies.
-     Les transitions d'opacité/couleur restent pour la compréhension. */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    .animate-aurora,
-    .animate-float,
-    .animate-pulse-ring,
-    .animate-shimmer,
-    .animate-spin-slow {
-      animation: none !important;
-    }
-    .animate-fade-up {
-      animation-duration: 0.2s !important;
-    }
-    .animate-fade-in {
-      animation-duration: 0.2s !important;
-    }
+
+  /* Le focus est un contour net, jamais animé, lisible sur le fond comme sur
+   * les cartes. Il remplace la valeur par défaut, il ne la supprime jamais. */
+  :focus-visible {
+    outline: 2px solid var(--color-go);
+    outline-offset: 2px;
+    border-radius: var(--radius-control);
   }
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
+  :focus:not(:focus-visible) {
+    outline: none;
   }
-  p {
-    text-wrap: pretty;
-  }
+
+  /* Les surfaces du navigateur viennent du système, pas de son défaut. */
   ::selection {
-    background: color-mix(in srgb, var(--color-go) 35%, transparent);
+    background: color-mix(in oklch, var(--color-go) 32%, transparent);
+    color: var(--color-chalk);
   }
-  /* Barres de défilement discrètes (Firefox + WebKit). */
-  * {
-    scrollbar-width: thin;
+  :root {
+    caret-color: var(--color-go);
+    accent-color: var(--color-go);
     scrollbar-color: var(--color-edge) transparent;
+    scrollbar-width: thin;
   }
   ::-webkit-scrollbar {
     width: 10px;
@@ -212,80 +309,131 @@
     background: var(--color-edge2);
     background-clip: content-box;
   }
-  :focus-visible {
-    outline: none;
+
+  /* Les chiffres qui se comparent s'alignent en colonne. */
+  table,
+  time,
+  .tabular,
+  [data-figures] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mouvement réduit : aucune arrivée, aucune translation. Le contenu est posé
+   * d'emblée (une animation partant de 0 avec `both` laisserait sinon un écran
+   * vide). Les indicateurs d'attente restent signifiants : la roue ralentit au
+   * lieu de s'arrêter net sur une forme figée. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-fade-up,
+    .animate-fade-in,
+    .animate-indeterminate {
+      animation: none !important;
+    }
+    .animate-spin {
+      animation-duration: 2.4s !important;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* ---------------------------------------------------------------- utilitaires */
+/* --------------------------------------------------------------- utilitaires */
 
-/** Carte standard : léger dégradé, filet lumineux en haut, ombre douce. */
+/**
+ * Carte standard : une seule couche de containment, jamais imbriquée dans une
+ * autre carte. La surface plus claire que le fond fait le relief ; le filet
+ * tient le contour.
+ */
 @utility panel {
   position: relative;
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-panel2) 55%, var(--color-panel)),
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-card);
+}
+
+/** Puits imbriqué : plus clair que la carte, sans filet (champ, zone de code). */
+@utility well {
+  background-color: var(--color-panel2);
+  border-radius: var(--radius-panel);
+}
+
+/** Relief d'une carte flottante : la seule ombre du système, avec décalage. */
+@utility shadow-raised {
+  box-shadow: var(--shadow-raised);
+}
+
+/** Surcouche (menu, modale) : plus haute, plus large, même recette. */
+@utility shadow-overlay {
+  box-shadow: var(--shadow-overlay);
+}
+
+/** Verre dépoli : réservé à l'en-tête et aux surcouches posées sur du contenu. */
+@utility glass {
+  background-color: color-mix(in oklch, var(--color-ink) 84%, transparent);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+}
+
+/** Bloc d'introduction d'une section : le titre, puis son chapeau. */
+@utility section-head {
+  max-width: 44rem;
+}
+
+/** Libellé sobre : la famille du texte, un cran plus petit, jamais en capitales. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-mist);
+}
+
+/** Nom de fichier, arborescence, extrait de code : mono, et rien d'autre. */
+@utility code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
+}
+
+/**
+ * Champ de saisie prêt à l'emploi. Même hauteur que le bouton voisin, filet de
+ * largeur constante dans tous les états, focus en contour extérieur (un bord
+ * qui s'épaissit décale toute la ligne).
+ */
+@utility field {
+  min-height: 2.75rem;
+  background-color: var(--color-panel2);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  color: var(--color-chalk);
+  padding-inline: var(--space-sm);
+  transition:
+    border-color var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out);
+}
+
+/**
+ * La zone de dépôt. Ce n'est pas un rectangle pointillé : c'est une surface
+ * pleine, plus claire que la carte qui la porte, avec un filet qui s'allume au
+ * survol et au survol de fichier. L'invite est portée par le contenu, pas par
+ * la bordure.
+ */
+@utility dropzone {
+  position: relative;
+  background-color: color-mix(
+    in oklch,
+    var(--color-panel2) 55%,
     var(--color-panel)
   );
   border: 1px solid var(--color-edge);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-panel);
-}
-
-/** Verre dépoli (en-tête, surcouches). */
-@utility glass {
-  background-color: color-mix(in srgb, var(--color-ink) 72%, transparent);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-}
-
-/** Titre en dégradé vert → bleu. */
-@utility text-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-go),
-    var(--color-sky) 55%,
-    var(--color-grape)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/** Fond du hero : grille technique + halos colorés animés. */
-@utility hero-bg {
-  background-image:
-    radial-gradient(ellipse 55% 45% at 18% -8%, rgba(56, 189, 248, 0.18), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 82% 8%, rgba(52, 211, 153, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 108%, rgba(167, 139, 250, 0.12), transparent 70%),
-    linear-gradient(to bottom, transparent 60%, var(--color-ink));
-}
-
-/** Grille technique seule (sections, fonds de carte). */
-@utility grid-bg {
-  background-image:
-    linear-gradient(rgba(35, 42, 59, 0.45) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 42, 59, 0.45) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-/** Masque en fondu (pour estomper une grille sur les bords). */
-@utility mask-fade {
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-}
-
-/** Bordure dégradée (cartes mises en avant). */
-@utility edge-gradient {
-  border: 1px solid transparent;
-  background-clip: padding-box;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-go) 25%, transparent),
-    0 20px 50px -30px rgba(52, 211, 153, 0.5);
-}
-
-/** Grain très léger : évite les aplats « baveux » sur les dégradés. */
-@utility noise-layer {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity: 0.035;
+  border-radius: var(--radius-panel);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
 }

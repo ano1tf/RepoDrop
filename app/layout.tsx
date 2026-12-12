@@ -19,7 +19,10 @@ import {
 } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [requestHeaders, { locale, t }] = await Promise.all([headers(), getT()]);
+  const [requestHeaders, { locale, t }] = await Promise.all([
+    headers(),
+    getT(),
+  ]);
   const baseUrl = resolveSiteUrl({ headers: requestHeaders });
 
   return {
@@ -30,8 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s · ${SITE_NAME}`,
     },
     description: t.meta.description,
-    keywords: locale === DEFAULT_LOCALE ? SITE_KEYWORDS : [SITE_NAME, "GitHub", ".rar", ".zip", ".tar.gz"],
-    manifest: localizePath("/manifest.webmanifest", locale === DEFAULT_LOCALE ? null : locale),
+    keywords:
+      locale === DEFAULT_LOCALE
+        ? SITE_KEYWORDS
+        : [SITE_NAME, "GitHub", ".rar", ".zip", ".tar.gz"],
+    manifest: localizePath(
+      "/manifest.webmanifest",
+      locale === DEFAULT_LOCALE ? null : locale,
+    ),
     authors: [{ name: SITE_NAME }],
     creator: SITE_NAME,
     publisher: SITE_NAME,
@@ -101,11 +110,20 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={dirOf(locale)}>
       {/* Découverte de contenu : lien RSS pour les agrégateurs et les moteurs. */}
-      <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — ${t.guides.guidesTitle}`} href={localizePath("/feed.xml", locale === DEFAULT_LOCALE ? null : locale)} />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={`${SITE_NAME} — ${t.guides.guidesTitle}`}
+        href={localizePath(
+          "/feed.xml",
+          locale === DEFAULT_LOCALE ? null : locale,
+        )}
+      />
       <body className="flex min-h-screen flex-col">
-        {/* Grain global : casse les aplats des dégradés. */}
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 noise-layer" />
-        <LocaleNavigation urlLocale={urlLocale} errorCopy={{ ...t.errorPage, home: t.notFound.back }}>
+        <LocaleNavigation
+          urlLocale={urlLocale}
+          errorCopy={{ ...t.errorPage, home: t.notFound.back }}
+        >
           <Header />
           <div className="flex flex-1 flex-col">{children}</div>
           <Footer />

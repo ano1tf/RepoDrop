@@ -182,7 +182,7 @@ export const es: Dict = {
 
   importPage: {
     title: "Importar un archivo",
-    dropTitle: "Arrastra tu archivo aquí para subirlo a GitHub.",
+    dropTitle: "Suelta tu archivo. Termina en GitHub.",
     lead: "Suelta un fichero .rar, .zip o .tar (también .tar.gz) que contenga tu código. Verás una vista previa completa antes de cualquier envío a GitHub.",
     browseLead:
       "¿Quieres ver primero lo que ya hay en tu cuenta? Explora tus repositorios y su contenido sin enviar nada.",
@@ -201,7 +201,8 @@ export const es: Dict = {
     uploading: "Enviando el archivo… {progress}",
     keepOpen: "No cierres esta pestaña.",
     dropHint: "Arrastra tu archivo aquí o haz clic para explorar",
-    formatsHint: ".rar, .zip, .tar y .tar.gz — {max} máx. ({extract} descomprimidos)",
+    chooseFile: "Elegir un archivo",
+    formatsHint: ".rar, .zip, .tar y .tar.gz: {max} máx. ({extract} descomprimidos)",
     errorFormat:
       "Formato no admitido: solo se aceptan ficheros .rar, .zip, .tar y .tar.gz.",
     errorEmpty: "Este fichero está vacío.",
