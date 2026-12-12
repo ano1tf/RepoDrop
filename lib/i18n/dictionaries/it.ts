@@ -182,7 +182,7 @@ export const it: Dict = {
 
   importPage: {
     title: "Importa un archivio",
-    dropTitle: "Trascina qui il tuo archivio e invialo a GitHub.",
+    dropTitle: "Lascia l'archivio. Finisce su GitHub.",
     lead: "Trascina un file .rar, .zip o .tar (anche .tar.gz) contenente il tuo codice. Vedrai un'anteprima completa prima di qualsiasi invio a GitHub.",
     browseLead:
       "Vuoi prima vedere cosa c'è già nel tuo account? Esplora i tuoi repository e il loro contenuto senza inviare nulla.",
@@ -201,7 +201,8 @@ export const it: Dict = {
     uploading: "Invio dell'archivio… {progress}",
     keepOpen: "Non chiudere questa scheda.",
     dropHint: "Trascina qui il tuo archivio o clicca per sfogliare",
-    formatsHint: ".rar, .zip, .tar e .tar.gz — max {max} ({extract} decompressi)",
+    chooseFile: "Scegli un file",
+    formatsHint: ".rar, .zip, .tar e .tar.gz: max {max} ({extract} decompressi)",
     errorFormat:
       "Formato non supportato: sono accettati solo file .rar, .zip, .tar e .tar.gz.",
     errorEmpty: "Questo file è vuoto.",

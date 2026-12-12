@@ -182,7 +182,7 @@ export const hi: Dict = {
 
   importPage: {
     title: "आर्काइव इम्पोर्ट करें",
-    dropTitle: "अपनी आर्काइव यहाँ खींचकर GitHub पर पुश करें।",
+    dropTitle: "अपनी आर्काइव डालें। वह GitHub पर पहुँचेगी।",
     lead: "अपना कोड रखने वाली .rar, .zip या .tar (और .tar.gz) फ़ाइल छोड़ें। GitHub पर कुछ भी भेजने से पहले आपको पूरा पूर्वावलोकन दिखेगा।",
     browseLead:
       "पहले देखना चाहते हैं कि आपके खाते में क्या है? कुछ भी भेजे बिना अपनी रिपॉज़ और उनकी सामग्री ब्राउज़ करें।",
@@ -201,7 +201,8 @@ export const hi: Dict = {
     uploading: "आर्काइव भेजा जा रहा है… {progress}",
     keepOpen: "यह टैब बंद न करें।",
     dropHint: "अपना आर्काइव यहाँ खींचें, या ब्राउज़ करने के लिए क्लिक करें",
-    formatsHint: ".rar, .zip, .tar और .tar.gz — अधिकतम {max} ({extract} खुले)",
+    chooseFile: "फ़ाइल चुनें",
+    formatsHint: ".rar, .zip, .tar और .tar.gz: अधिकतम {max} ({extract} खुले)",
     errorFormat:
       "असमर्थित फ़ॉर्मैट: केवल .rar, .zip, .tar और .tar.gz फ़ाइलें स्वीकार्य हैं।",
     errorEmpty: "यह फ़ाइल खाली है।",

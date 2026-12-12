@@ -182,7 +182,7 @@ export const ru: Dict = {
 
   importPage: {
     title: "Импорт архива",
-    dropTitle: "Перетащите архив сюда, чтобы отправить его на GitHub.",
+    dropTitle: "Перетащите архив. Он окажется на GitHub.",
     lead: "Перетащите файл .rar, .zip или .tar (а также .tar.gz) с вашим кодом. Вы увидите полный предпросмотр до любой отправки на GitHub.",
     browseLead:
       "Хотите сначала посмотреть, что уже есть в аккаунте? Просмотрите репозитории и их содержимое, ничего не отправляя.",
@@ -201,7 +201,8 @@ export const ru: Dict = {
     uploading: "Отправка архива… {progress}",
     keepOpen: "Не закрывайте эту вкладку.",
     dropHint: "Перетащите архив сюда или щёлкните, чтобы выбрать",
-    formatsHint: ".rar, .zip, .tar и .tar.gz — макс. {max} ({extract} распакованных)",
+    chooseFile: "Выбрать файл",
+    formatsHint: ".rar, .zip, .tar и .tar.gz: макс. {max} ({extract} распакованных)",
     errorFormat:
       "Неподдерживаемый формат: принимаются только файлы .rar, .zip, .tar и .tar.gz.",
     errorEmpty: "Этот файл пуст.",

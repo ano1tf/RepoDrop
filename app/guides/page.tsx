@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LocaleLink from "@/components/LocaleLink";
-import { ArrowRight, BookOpen, Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { getT } from "@/lib/i18n/server";
 import { ogLocaleOf } from "@/lib/i18n/locales";
 import {
@@ -55,43 +55,48 @@ export default async function GuidesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 hero-bg" />
-
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-        <div className="animate-fade-up">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-go/10 px-2.5 py-1 text-[11px] font-medium text-go ring-1 ring-go/25">
-            <BookOpen className="h-3 w-3" aria-hidden="true" />
-            {t.guides.guidesTitle}
-          </span>
-          <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.guides.guidesTitle}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist">
-            {t.guides.guidesLead}
-          </p>
-          <LocaleLink href="/recherche" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-5")}>
+      <div className="mx-auto max-w-[var(--container-page)] px-[var(--gutter)] py-12 sm:py-16">
+        {/*
+ Un index, pas une pile de cartes : le titre de chaque guide est une
+ rangée sur une grille de deux colonnes, séparée par un filet. On
+ parcourt les titres d'un œil, on ne lit pas cinq encadrés.
+ */}
+        <div className="flex flex-col gap-6 border-b border-edge pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="animate-fade-up section-head">
+            <h1>{t.guides.guidesTitle}</h1>
+            <p className="mt-4 max-w-[52ch] text-lead leading-relaxed text-mist">
+              {t.guides.guidesLead}
+            </p>
+          </div>
+          <LocaleLink
+            href="/recherche"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "shrink-0",
+            )}
+          >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             {t.guides.searchTitle}
           </LocaleLink>
         </div>
 
-        <ul className="mt-8 grid gap-4">
+        <ul className="grid sm:grid-cols-2">
           {guides.map((guide) => (
-            <li key={guide.slug}>
+            <li key={guide.slug} className="border-b border-edge">
               <LocaleLink
                 href={`/guides/${guide.slug}`}
-                className="panel group flex h-full flex-col gap-2 p-5 transition-colors transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-go/30"
+                className="group flex h-full flex-col gap-2 py-6 pe-6 transition-colors duration-200"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <h2 className="font-semibold tracking-tight text-chalk">
+                <div className="flex items-start justify-between gap-4">
+                  <h2 className="text-title font-medium text-chalk transition-colors duration-200 group-hover:text-go">
                     {guide.title}
                   </h2>
                   <ArrowRight
-                    className="mt-1 h-4 w-4 shrink-0 text-mist transition-transform duration-200 group-hover:translate-x-1 group-hover:text-go rtl:rotate-180"
+                    className="mt-1 h-4 w-4 shrink-0 text-faint transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-go rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="line-clamp-3 text-sm leading-relaxed text-mist">
+                <p className="text-sm leading-relaxed text-mist">
                   {guide.description}
                 </p>
                 <span className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-medium text-go">

@@ -31,10 +31,21 @@ import type { Dict } from "@/lib/i18n/types";
 import type { JobRecord, PreviewEntry } from "@/lib/types";
 import { buildRepoLinks } from "@/lib/links";
 import type { PushableRepo } from "@/lib/github";
-import { fill, formatBytes, formatDateTime, formatNumber } from "@/lib/i18n/format";
+import {
+  fill,
+  formatBytes,
+  formatDateTime,
+  formatNumber,
+} from "@/lib/i18n/format";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { Spinner, IndeterminateBar } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
@@ -54,7 +65,10 @@ type JobStrings = Pick<Dict, "job" | "ui" | "repos" | "notFound">;
 function statusMeta(
   status: JobRecord["status"],
   copy: JobCopy,
-): { label: string; variant: "default" | "sky" | "muted" | "danger" | "amber" } {
+): {
+  label: string;
+  variant: "default" | "sky" | "muted" | "danger" | "amber";
+} {
   switch (status) {
     case "queued":
       return { label: copy.statusQueued, variant: "muted" };
@@ -94,7 +108,9 @@ export function JobView({
     let cancelled = false;
     const tick = async () => {
       try {
-        const res = await fetch(localize(`/api/jobs/${id}`), { cache: "no-store" });
+        const res = await fetch(localize(`/api/jobs/${id}`), {
+          cache: "no-store",
+        });
         if (!res.ok) return;
         const data = (await res.json()) as { job?: JobRecord };
         if (cancelled || !data.job) return;
@@ -123,18 +139,25 @@ export function JobView({
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       {/* ------------------------------------------------------- en-tête */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-panel2 text-mist ring-1 ring-edge">
-            <Archive className="h-5 w-5" />
-          </span>
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <Archive
+            className="mt-1.5 h-5 w-5 shrink-0 text-mist"
+            aria-hidden="true"
+          />
           <div className="min-w-0">
-            <h1 className="truncate text-lg font-semibold tracking-tight" title={job.filename}>
+            <h1
+              className="truncate font-display text-title font-medium leading-tight tracking-tight text-chalk"
+              title={job.filename}
+            >
               <bdi>{job.filename}</bdi>
             </h1>
-            <p className="text-xs text-mist">
-              {formatDateTime(job.createdAt, locale)} ·{" "}
-              {formatBytes(job.archiveSize, locale)} · <bdi>{job.login}</bdi>
+            <p className="mt-1 text-xs text-faint">
+              <bdi>{job.login}</bdi>
+              {" · "}
+              {formatDateTime(job.createdAt, locale)}
+              {" · "}
+              {formatBytes(job.archiveSize, locale)}
             </p>
           </div>
         </div>
@@ -147,7 +170,12 @@ export function JobView({
       )}
       {job.status === "pushing" && <PushingState copy={copy} />}
       {job.status === "ready" && job.preview && (
-        <ReadyState job={job} locale={locale} strings={strings} onPushing={setJob} />
+        <ReadyState
+          job={job}
+          locale={locale}
+          strings={strings}
+          onPushing={setJob}
+        />
       )}
       {job.status === "done" && job.push && (
         <DoneState job={job} copy={copy} locale={locale} />
@@ -163,16 +191,19 @@ export function JobView({
 
 function ExtractingState({ copy }: { copy: JobCopy }) {
   return (
-    <Card className="animate-fade-in">
-      <CardContent className="flex flex-col items-center gap-5 py-14 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-sky/10 text-sky ring-1 ring-sky/25">
-          <Spinner className="h-7 w-7" />
-        </span>
-        <div>
-          <h2 className="text-lg font-semibold">{copy.extractingTitle}</h2>
-          <p className="mt-1.5 max-w-md text-sm text-mist">{copy.extractingBody}</p>
-        </div>
-        <IndeterminateBar label={copy.extractingTitle} className="max-w-xs" />
+    <Card>
+      <CardContent className="flex flex-col gap-4 py-10">
+        <h2 className="flex items-center gap-2.5 font-display text-title font-medium text-chalk">
+          <Spinner className="h-4 w-4 text-mist" />
+          {copy.extractingTitle}
+        </h2>
+        <p className="max-w-[52ch] text-sm leading-relaxed text-mist">
+          {copy.extractingBody}
+        </p>
+        <IndeterminateBar
+          label={copy.extractingTitle}
+          className="mt-1 max-w-sm"
+        />
       </CardContent>
     </Card>
   );
@@ -180,16 +211,16 @@ function ExtractingState({ copy }: { copy: JobCopy }) {
 
 function PushingState({ copy }: { copy: JobCopy }) {
   return (
-    <Card className="animate-fade-in">
-      <CardContent className="flex flex-col items-center gap-5 py-14 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-go/10 text-go ring-1 ring-go/25">
-          <Spinner className="h-7 w-7" />
-        </span>
-        <div>
-          <h2 className="text-lg font-semibold">{copy.pushingTitle}</h2>
-          <p className="mt-1.5 max-w-md text-sm text-mist">{copy.pushingBody}</p>
-        </div>
-        <IndeterminateBar label={copy.pushingTitle} className="max-w-xs" />
+    <Card>
+      <CardContent className="flex flex-col gap-4 py-10">
+        <h2 className="flex items-center gap-2.5 font-display text-title font-medium text-chalk">
+          <Spinner className="h-4 w-4 text-go" />
+          {copy.pushingTitle}
+        </h2>
+        <p className="max-w-[52ch] text-sm leading-relaxed text-mist">
+          {copy.pushingBody}
+        </p>
+        <IndeterminateBar label={copy.pushingTitle} className="mt-1 max-w-sm" />
       </CardContent>
     </Card>
   );
@@ -206,9 +237,12 @@ function FailedState({
 }) {
   const { job: copy, ui, notFound } = strings;
   const localize = useLocalizedPath();
-  const canReplaceRetry = job.errorCode === "CONFLICT" &&
-    job.pushOpts?.mode === "existing" && Boolean(job.pushOpts.repo);
-  const mustReconnect = job.errorCode === "UNAUTHORIZED" || job.errorCode === "SCOPE_MISSING";
+  const canReplaceRetry =
+    job.errorCode === "CONFLICT" &&
+    job.pushOpts?.mode === "existing" &&
+    Boolean(job.pushOpts.repo);
+  const mustReconnect =
+    job.errorCode === "UNAUTHORIZED" || job.errorCode === "SCOPE_MISSING";
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
@@ -225,7 +259,12 @@ function FailedState({
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (res.status === 202) {
-        onPushing({ ...job, status: "pushing", error: null, errorCode: undefined });
+        onPushing({
+          ...job,
+          status: "pushing",
+          error: null,
+          errorCode: undefined,
+        });
         return;
       }
       setRetryError(data.error ?? fill(ui.httpError, { status: res.status }));
@@ -237,20 +276,18 @@ function FailedState({
   }
 
   return (
-    <Card className="animate-fade-in border-danger/30">
-      <CardContent className="flex flex-col items-center gap-5 py-14 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-danger/10 text-danger ring-1 ring-danger/25">
-          <AlertTriangle className="h-7 w-7" />
-        </span>
-        <div>
-          <h2 className="text-lg font-semibold">{copy.failureTitle}</h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-mist">
-            {job.error ?? ui.failed}
-          </p>
-        </div>
+    <Card className="border-danger/40">
+      <CardContent className="flex flex-col gap-4 py-8">
+        <h2 className="flex items-center gap-2.5 font-display text-title font-medium text-danger">
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {copy.failureTitle}
+        </h2>
+        <p className="max-w-[56ch] text-sm leading-relaxed text-mist">
+          {job.error ?? ui.failed}
+        </p>
 
         {canReplaceRetry && (
-          <div className="w-full max-w-lg rounded-xl bg-amber/10 p-4 text-start ring-1 ring-amber/30">
+          <div className="w-full max-w-lg rounded-[var(--radius-panel)] bg-amber/10 p-4 text-start border border-amber/30">
             <p className="flex items-start gap-2 text-sm leading-relaxed text-amber">
               <Trash2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{copy.replaceWarning}</span>
@@ -299,7 +336,7 @@ function FailedState({
           </div>
         )}
 
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="mt-1 flex flex-wrap items-center gap-2">
           {mustReconnect && (
             <LocaleLink href="/api/auth/login" className={buttonVariants({})}>
               <RefreshCw className="h-4 w-4" />
@@ -308,7 +345,9 @@ function FailedState({
           )}
           <LocaleLink
             href="/import"
-            className={buttonVariants({ variant: mustReconnect ? "outline" : "default" })}
+            className={buttonVariants({
+              variant: mustReconnect ? "outline" : "default",
+            })}
           >
             {copy.tryAnother}
           </LocaleLink>
@@ -347,58 +386,85 @@ function DoneState({
   const [beforeBranch, afterBranch = ""] = copy.doneFiles.split("{branch}");
   const [beforeSha, afterSha = ""] = copy.doneCommit.split("{sha}");
   return (
-    <Card className="animate-fade-in border-go/40 relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_-20%,rgba(52,211,153,0.14),transparent)]" />
-      <CardContent className="relative flex flex-col gap-5 py-10">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-go/15 text-go ring-1 ring-go/40">
-            <CheckCircle2 className="h-8 w-8" />
-          </span>
-          <div>
-            <h2 className="text-lg font-semibold">{copy.doneTitle}</h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-mist">
-              {fill(beforeBranch, { count: fileCount })}
-              <code className="break-all rounded bg-panel2 px-1.5 py-0.5 text-xs text-chalk ring-1 ring-edge">
-                <bdi>{branch}</bdi>
-              </code>
-              {fill(afterBranch, { count: fileCount })}
-              {shortSha && (
-                <>
-                  {" · "}
-                  {beforeSha}
-                  <code dir="ltr" className="rounded bg-panel2 px-1.5 py-0.5 text-xs text-chalk ring-1 ring-edge">{shortSha}</code>
-                  {afterSha}
-                </>
-              )}
-              {push.created && ` · ${copy.doneCreated}`}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <a href={links.repoUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: "lg" })}>
+    <Card className="border-go/35">
+      <CardContent className="flex flex-col gap-5 py-8">
+        <div className="flex flex-col gap-3">
+          <h2 className="flex items-center gap-2.5 font-display text-[clamp(1.35rem,1.15rem+0.8vw,1.75rem)] font-medium leading-tight tracking-tight text-chalk">
+            <CheckCircle2
+              className="h-5 w-5 shrink-0 text-go"
+              aria-hidden="true"
+            />
+            {copy.doneTitle}
+          </h2>
+          <p className="max-w-[62ch] text-sm leading-relaxed text-mist">
+            {fill(beforeBranch, { count: fileCount })}
+            <code className="code break-all rounded-[var(--radius-tag)] border border-edge bg-panel2 px-1.5 py-0.5 text-chalk">
+              <bdi>{branch}</bdi>
+            </code>
+            {fill(afterBranch, { count: fileCount })}
+            {shortSha && (
+              <>
+                {" · "}
+                {beforeSha}
+                <code
+                  dir="ltr"
+                  className="code rounded-[var(--radius-tag)] border border-edge bg-panel2 px-1.5 py-0.5 text-chalk"
+                >
+                  {shortSha}
+                </code>
+                {afterSha}
+              </>
+            )}
+            {push.created && ` · ${copy.doneCreated}`}
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <a
+              href={links.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ size: "lg" })}
+            >
               <GitFork className="h-4 w-4" />
               {copy.doneOpenGithub}
               <ArrowRight className="h-4 w-4" />
             </a>
-            <Button type="button" variant="outline" size="lg" onClick={() => void navigator.clipboard.writeText(links.repoUrl)}>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => void navigator.clipboard.writeText(links.repoUrl)}
+            >
               <Clipboard className="h-4 w-4" />
               {copy.doneCopyLink}
             </Button>
-            <Button type="button" variant="outline" size="lg" onClick={() => (window.location.href = localize(`/api/jobs/${job.id}/download`))}>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() =>
+                (window.location.href = localize(
+                  `/api/jobs/${job.id}/download`,
+                ))
+              }
+            >
               <Download className="h-4 w-4" />
               {copy.doneDownload}
             </Button>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-edge pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-edge pt-4">
           <a
             href={links.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="truncate font-mono text-xs text-mist underline decoration-edge underline-offset-4 hover:text-chalk"
+            className="code truncate text-mist underline decoration-edge underline-offset-4 hover:text-chalk"
           >
             {links.repoUrl.replace("https://", "")}
           </a>
-          <LocaleLink href="/import" className="text-xs text-mist underline decoration-edge underline-offset-4 hover:text-chalk">
+          <LocaleLink
+            href="/import"
+            className="text-xs text-mist underline decoration-edge underline-offset-4 hover:text-chalk"
+          >
             {copy.doneImportAnother}
           </LocaleLink>
         </div>
@@ -415,7 +481,11 @@ function TreeLine({ entry, locale }: { entry: PreviewEntry; locale: string }) {
   const parts = clean.split("/");
   const depth = parts.length - 1;
   const name = parts[parts.length - 1];
-  const Icon = isDir ? Folder : entry.path.match(/\.(md|txt|rst|json)$/i) ? FileText : File;
+  const Icon = isDir
+    ? Folder
+    : entry.path.match(/\.(md|txt|rst|json)$/i)
+      ? FileText
+      : File;
   return (
     <div
       className="flex items-center justify-between gap-3 rounded px-2 py-1 text-xs hover:bg-panel2"
@@ -423,20 +493,36 @@ function TreeLine({ entry, locale }: { entry: PreviewEntry; locale: string }) {
     >
       <span className="flex min-w-0 items-center gap-1.5">
         <Icon
-          className={cn("h-3.5 w-3.5 shrink-0", isDir ? "text-sky/80" : "text-mist/70")}
+          className={cn(
+            "h-3.5 w-3.5 shrink-0",
+            isDir ? "text-chalk" : "text-faint",
+          )}
         />
-        <span className={cn("truncate", isDir && "text-chalk/90 font-medium")}>
-          <bdi>{name}{isDir && "/"}</bdi>
+        <span className={cn("truncate", isDir && "text-chalk font-medium")}>
+          <bdi>
+            {name}
+            {isDir && "/"}
+          </bdi>
         </span>
       </span>
       {!isDir && entry.size > 0 && (
-        <span className="shrink-0 tabular-nums text-mist/70">{formatBytes(entry.size, locale)}</span>
+        <span className="shrink-0 tabular-nums text-faint">
+          {formatBytes(entry.size, locale)}
+        </span>
       )}
     </div>
   );
 }
 
-function PreviewPanel({ job, locale, strings }: { job: JobRecord; locale: string; strings: JobStrings }) {
+function PreviewPanel({
+  job,
+  locale,
+  strings,
+}: {
+  job: JobRecord;
+  locale: string;
+  strings: JobStrings;
+}) {
   const { job: copy, ui } = strings;
   const p = job.preview!;
   const ignoredParts = [
@@ -446,7 +532,8 @@ function PreviewPanel({ job, locale, strings }: { job: JobRecord; locale: string
     [copy.hardlinks, p.ignored.hardlinks ?? 0],
     [copy.blockedPaths, p.ignored.outside],
   ] as const;
-  const ignored = ignoredParts.filter(([, count]) => count > 0)
+  const ignored = ignoredParts
+    .filter(([, count]) => count > 0)
     .map(([label, count]) => `${label} (${formatNumber(count, locale)})`);
   const largeExample = p.tooLargeForGitHub.examples[0];
 
@@ -457,7 +544,11 @@ function PreviewPanel({ job, locale, strings }: { job: JobRecord; locale: string
           <CardTitle>{copy.preview}</CardTitle>
           <Badge
             variant={
-              job.format === "rar" ? "sky" : job.format === "tar" ? "default" : "muted"
+              job.format === "rar"
+                ? "sky"
+                : job.format === "tar"
+                  ? "default"
+                  : "muted"
             }
           >
             {job.format === "tar" ? "TAR" : job.format?.toUpperCase()}
@@ -466,19 +557,23 @@ function PreviewPanel({ job, locale, strings }: { job: JobRecord; locale: string
         <CardDescription>{copy.previewLead}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-2 text-sm">
+        <div className="grid grid-cols-2 gap-4 border-y border-edge py-3.5">
           <Stat label={ui.files} value={formatNumber(p.fileCount, locale)} />
-          <Stat label={copy.extractedSize} value={formatBytes(p.totalSize, locale)} />
+          <Stat
+            label={copy.extractedSize}
+            value={formatBytes(p.totalSize, locale)}
+          />
         </div>
 
         {ignored.length > 0 && (
           <p className="text-xs text-mist">
-            <span className="text-chalk/80">{copy.ignored}</span> {ignored.join(" · ")}
+            <span className="text-chalk">{copy.ignored}</span>{" "}
+            {ignored.join(" · ")}
           </p>
         )}
 
         {p.tooLargeForGitHub.count > 0 && (
-          <div className="flex items-start gap-2 rounded-lg bg-amber/10 p-3 text-xs leading-relaxed text-amber ring-1 ring-amber/30">
+          <div className="flex items-start gap-2 rounded-[var(--radius-control)] bg-amber/10 p-3 text-xs leading-relaxed text-amber border border-amber/30">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
               {fill(copy.largeWarning, {
@@ -486,13 +581,16 @@ function PreviewPanel({ job, locale, strings }: { job: JobRecord; locale: string
                 size: formatBytes(100 * 1024 ** 2, locale),
               })}
               {largeExample && (
-                <code className="block text-chalk"><bdi>{largeExample.path}</bdi> ({formatBytes(largeExample.size, locale)})</code>
+                <code className="block text-chalk">
+                  <bdi>{largeExample.path}</bdi> (
+                  {formatBytes(largeExample.size, locale)})
+                </code>
               )}
             </span>
           </div>
         )}
 
-        <div className="max-h-72 overflow-y-auto rounded-xl bg-ink/60 p-2 ring-1 ring-edge">
+        <div className="max-h-72 overflow-y-auto rounded-[var(--radius-panel)] bg-ink2 p-2 border border-edge">
           {p.tree.map((e) => (
             <TreeLine key={e.path} entry={e} locale={locale} />
           ))}
@@ -504,9 +602,11 @@ function PreviewPanel({ job, locale, strings }: { job: JobRecord; locale: string
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg bg-panel2 px-3 py-2.5 ring-1 ring-edge">
-      <div className="text-[11px] uppercase tracking-wide text-mist">{label}</div>
-      <div className="mt-0.5 font-medium text-chalk">{value}</div>
+    <div className="min-w-0">
+      <div className="truncate text-xs text-mist">{label}</div>
+      <div className="mt-1 font-display text-[1.375rem] leading-none tabular-nums text-chalk">
+        {value}
+      </div>
     </div>
   );
 }
@@ -560,12 +660,17 @@ function ReadyState({
     let cancelled = false;
     fetch(localize("/api/repos"), { cache: "no-store" })
       .then(async (r) => {
-        const data = (await r.json()) as { repos?: PushableRepo[]; error?: string };
+        const data = (await r.json()) as {
+          repos?: PushableRepo[];
+          error?: string;
+        };
         if (cancelled) return;
         if (r.ok) setRepos(data.repos ?? []);
         else {
           setRepos([]);
-          setReposError(data.error ?? fill(repoCopy.loadFailed, { status: r.status }));
+          setReposError(
+            data.error ?? fill(repoCopy.loadFailed, { status: r.status }),
+          );
         }
       })
       .catch(() => {
@@ -582,7 +687,9 @@ function ReadyState({
   const filtered = useMemo(() => {
     if (!repos) return [];
     const q = search.trim().toLowerCase();
-    const list = q ? repos.filter((r) => r.full_name.toLowerCase().includes(q)) : repos;
+    const list = q
+      ? repos.filter((r) => r.full_name.toLowerCase().includes(q))
+      : repos;
     return list.slice(0, 60);
   }, [repos, search]);
 
@@ -591,7 +698,8 @@ function ReadyState({
   const canPush =
     !busy &&
     (!replaceActive || replaceConfirm) &&
-    ((dest === "new" && nameValid) || (dest === "existing" && Boolean(selectedRepo)));
+    ((dest === "new" && nameValid) ||
+      (dest === "existing" && Boolean(selectedRepo)));
 
   async function submit() {
     setFormError(null);
@@ -631,7 +739,7 @@ function ReadyState({
   const defaultBranchHint = `import/${job.filename.replace(/\.[^.]+$/, "").toLowerCase()}`;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 animate-fade-in">
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
       {/* ---------------------------------------------------- aperçu */}
       <div className="flex flex-col gap-5">
         <PreviewPanel job={job} locale={locale} strings={strings} />
@@ -687,11 +795,14 @@ function ReadyState({
           </CardHeader>
           <CardContent className="flex flex-col gap-4 pt-1">
             {/* onglets radio */}
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-panel2 p-1 ring-1 ring-edge">
+            <div className="grid grid-cols-2 gap-2 rounded-[var(--radius-panel)] bg-panel2 p-1 border border-edge">
               <DestTab active={dest === "new"} onClick={() => setDest("new")}>
                 <Rocket className="h-4 w-4" /> {copy.newRepo}
               </DestTab>
-              <DestTab active={dest === "existing"} onClick={() => setDest("existing")}>
+              <DestTab
+                active={dest === "existing"}
+                onClick={() => setDest("existing")}
+              >
                 <GitBranch className="h-4 w-4" /> {copy.existingRepo}
               </DestTab>
             </div>
@@ -710,9 +821,7 @@ function ReadyState({
                     spellCheck={false}
                   />
                   {name.length > 0 && !nameValid && (
-                    <p className="text-xs text-danger">
-                      {copy.nameHint}
-                    </p>
+                    <p className="text-xs text-danger">{copy.nameHint}</p>
                   )}
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -750,25 +859,25 @@ function ReadyState({
                 </div>
 
                 {repos === null && (
-                  <div className="flex items-center justify-center gap-2 rounded-xl bg-panel2 py-8 text-sm text-mist ring-1 ring-edge">
+                  <div className="flex items-center justify-center gap-2 rounded-[var(--radius-panel)] bg-panel2 py-8 text-sm text-mist border border-edge">
                     <Spinner /> {repoCopy.loading}
                   </div>
                 )}
                 {repos !== null && reposError && (
-                  <div className="flex items-start gap-2 rounded-xl bg-danger/10 p-3 text-xs text-danger ring-1 ring-danger/25">
+                  <div className="flex items-start gap-2 rounded-[var(--radius-panel)] bg-danger/10 p-3 text-xs text-danger border border-danger/25">
                     <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {reposError}
                   </div>
                 )}
                 {repos !== null && !reposError && filtered.length === 0 && (
-                  <div className="rounded-xl bg-panel2 py-8 text-center text-sm text-mist ring-1 ring-edge">
+                  <div className="rounded-[var(--radius-panel)] bg-panel2 py-8 text-center text-sm text-mist border border-edge">
                     {repos.length === 0
                       ? copy.noWritableRepos
                       : repoCopy.emptyFilter}
                   </div>
                 )}
                 {repos !== null && filtered.length > 0 && (
-                  <div className="max-h-64 overflow-y-auto rounded-xl ring-1 ring-edge">
+                  <div className="max-h-64 overflow-y-auto rounded-[var(--radius-panel)] border border-edge">
                     {filtered.map((r) => {
                       const active = selectedRepo === r.full_name;
                       return (
@@ -777,13 +886,18 @@ function ReadyState({
                           type="button"
                           onClick={() => setSelectedRepo(r.full_name)}
                           className={cn(
-                            "flex w-full items-center justify-between gap-2 border-b border-edge/60 px-3 py-2.5 text-start text-sm transition-colors last:border-0 cursor-pointer",
-                            active ? "bg-go/10 text-chalk" : "hover:bg-panel2 text-mist",
+                            "flex w-full items-center justify-between gap-2 border-b border-edge px-3 py-2.5 text-start text-sm transition-colors last:border-0 cursor-pointer",
+                            active
+                              ? "bg-go/10 text-chalk"
+                              : "hover:bg-panel2 text-mist",
                           )}
                         >
                           <span className="flex min-w-0 items-center gap-2">
                             <GitFork
-                              className={cn("h-3.5 w-3.5 shrink-0", active && "text-go")}
+                              className={cn(
+                                "h-3.5 w-3.5 shrink-0",
+                                active && "text-go",
+                              )}
                             />
                             <span className="truncate">{r.full_name}</span>
                           </span>
@@ -800,13 +914,13 @@ function ReadyState({
             )}
 
             {/* options de branche */}
-            <div className="border-t border-edge/60 pt-4">
+            <div className="border-t border-edge pt-4">
               <label className="flex cursor-pointer items-start gap-2.5 text-sm">
                 <input
                   type="checkbox"
                   checked={dedicated}
                   onChange={(e) => setDedicated(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#34d399]"
+                  className="mt-0.5 h-4 w-4 accent-go"
                 />
                 <span>
                   {copy.dedicatedBranch}
@@ -835,8 +949,9 @@ function ReadyState({
             {dest === "existing" && (
               <div
                 className={cn(
-                  "border-t border-edge/60 pt-4",
-                  replaceAll && "rounded-xl bg-danger/5 p-3 ring-1 ring-danger/25",
+                  "border-t border-edge pt-4",
+                  replaceAll &&
+                    "rounded-[var(--radius-panel)] bg-danger/5 p-3 border border-danger/25",
                 )}
               >
                 <label className="flex cursor-pointer items-start gap-2.5 text-sm">
@@ -847,7 +962,7 @@ function ReadyState({
                       setReplaceAll(e.target.checked);
                       setReplaceConfirm(false);
                     }}
-                    className="mt-0.5 h-4 w-4 accent-[#f87171]"
+                    className="mt-0.5 h-4 w-4 accent-danger"
                   />
                   <span>
                     <span className="flex items-center gap-1.5 font-medium text-chalk">
@@ -865,7 +980,7 @@ function ReadyState({
                       type="checkbox"
                       checked={replaceConfirm}
                       onChange={(e) => setReplaceConfirm(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#f87171]"
+                      className="mt-0.5 h-4 w-4 accent-danger"
                     />
                     <span>{copy.replaceConfirm}</span>
                   </label>
@@ -874,10 +989,13 @@ function ReadyState({
             )}
 
             {/* avancé */}
-            <details className="group border-t border-edge/60 pt-4">
-              <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm text-mist transition-colors hover:text-chalk">
-                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+            <details className="group border-t border-edge pt-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm text-mist transition-colors hover:text-chalk">
                 {copy.advanced}
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 transition-transform duration-150 group-open:rotate-180"
+                  aria-hidden="true"
+                />
               </summary>
               <div className="mt-3 flex flex-col gap-1.5">
                 <Label htmlFor="commit-msg">{copy.commitLabel}</Label>
@@ -898,7 +1016,7 @@ function ReadyState({
           {formError && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl bg-danger/10 p-3.5 text-sm text-danger ring-1 ring-danger/25 animate-fade-in"
+              className="flex items-start gap-2 rounded-[var(--radius-panel)] bg-danger/10 p-3.5 text-sm text-danger border border-danger/25 animate-fade-in"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{formError}</span>
@@ -911,7 +1029,13 @@ function ReadyState({
             disabled={!canPush}
             onClick={() => void submit()}
           >
-            {busy ? <Spinner /> : replaceActive ? <Trash2 className="h-4 w-4" /> : <Rocket className="h-4 w-4" />}
+            {busy ? (
+              <Spinner />
+            ) : replaceActive ? (
+              <Trash2 className="h-4 w-4" />
+            ) : (
+              <Rocket className="h-4 w-4" />
+            )}
             {busy
               ? ui.sending
               : replaceActive
@@ -923,9 +1047,7 @@ function ReadyState({
               {copy.confirmRequired}
             </p>
           )}
-          <p className="text-center text-xs text-mist">
-            {copy.tokenNote}
-          </p>
+          <p className="text-center text-xs text-mist">{copy.tokenNote}</p>
         </div>
       </div>
     </div>
@@ -948,8 +1070,10 @@ function DestTab({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-colors cursor-pointer",
-        active ? "bg-panel text-chalk shadow-sm ring-1 ring-edge" : "text-mist hover:text-chalk",
+        "flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] py-2 text-sm font-medium transition-colors cursor-pointer",
+        active
+          ? "border-edge bg-panel text-chalk"
+          : "border border-transparent text-mist hover:text-chalk",
       )}
     >
       {children}
@@ -975,13 +1099,18 @@ function VisBtn({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex flex-col items-start gap-0.5 rounded-xl p-3 text-start ring-1 transition-colors cursor-pointer",
+        "flex flex-col items-start gap-0.5 rounded-[var(--radius-panel)] p-3 text-start border transition-colors cursor-pointer",
         active
-          ? "bg-go/10 ring-go/40"
-          : "bg-panel2 ring-edge hover:ring-mist/40",
+          ? "border-go/50 bg-go/10"
+          : "border-edge bg-panel2 hover:border-mist/40",
       )}
     >
-      <span className={cn("flex items-center gap-1.5 text-sm font-medium", active ? "text-go" : "text-chalk")}>
+      <span
+        className={cn(
+          "flex items-center gap-1.5 text-sm font-medium",
+          active ? "text-go" : "text-chalk",
+        )}
+      >
         {icon}
         {title}
       </span>
@@ -1002,12 +1131,17 @@ function CheckRow({
   row?: boolean;
 }) {
   return (
-    <label className={cn("flex cursor-pointer items-start gap-2.5 text-sm", row && "w-full")}>
+    <label
+      className={cn(
+        "flex cursor-pointer items-start gap-2.5 text-sm",
+        row && "w-full",
+      )}
+    >
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 accent-[#34d399]"
+        className="mt-0.5 h-4 w-4 accent-go"
       />
       <span>{label}</span>
     </label>

@@ -4,7 +4,13 @@
  * Zone de dépôt d'archive : validation locale (extension / poids), upload
  * XHR avec barre de progression, puis redirection vers la page du job.
  */
-import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type DragEvent,
+} from "react";
 import { useRouter } from "next/navigation";
 import { useLocalizedPath } from "@/components/LocaleLink";
 import { Archive, AlertTriangle, UploadCloud, X } from "lucide-react";
@@ -29,7 +35,13 @@ interface Props {
 
 const OK_EXT = /\.(rar|zip|tar|tar\.gz|tar\.z|tgz|tpz)$/i;
 
-export function Uploader({ maxLabel, extractLabel, maxBytes, locale, t: strings }: Props) {
+export function Uploader({
+  maxLabel,
+  extractLabel,
+  maxBytes,
+  locale,
+  t: strings,
+}: Props) {
   const router = useRouter();
   const localize = useLocalizedPath();
   /*
@@ -79,7 +91,8 @@ export function Uploader({ maxLabel, extractLabel, maxBytes, locale, t: strings 
       xhr.open("POST", localize("/api/upload"));
       xhr.responseType = "json";
       xhr.upload.onprogress = (e) => {
-        if (e.lengthComputable && e.total > 0) setProgress(Math.round((e.loaded / e.total) * 100));
+        if (e.lengthComputable && e.total > 0)
+          setProgress(Math.round((e.loaded / e.total) * 100));
       };
       xhr.onload = () => {
         xhrRef.current = null;
@@ -170,12 +183,28 @@ export function Uploader({ maxLabel, extractLabel, maxBytes, locale, t: strings 
         onDragLeave={() => setDrag(false)}
         onDrop={onDrop}
         className={cn(
-          "relative flex min-h-72 cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-8 text-center transition-colors transition-transform duration-150 ease-out",
-          "outline-none focus-visible:ring-2 focus-visible:ring-go/60",
-          drag ? "border-go bg-go/5 scale-[1.01]" : "border-edge bg-panel hover:border-go/40",
-          uploading && "cursor-default border-go/50",
+          /*
+           * La zone de dépôt n'est pas un rectangle pointillé : c'est une
+           * surface pleine, un puits posé dans la carte, avec un filet qui
+           * s'allume au survol et au survol de fichier. Le pointillé, lui, est
+           * réservé à l'état « un fichier est au-dessus » — il ne sert qu'une
+           * fois, quand il veut dire quelque chose.
+           */
+          "dropzone group relative flex min-h-[21rem] cursor-pointer flex-col items-center justify-center gap-6 p-8 text-center sm:p-10",
+          "outline-none transition-colors duration-200 ease-out",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go",
+          drag && "border border-go bg-go/[0.06]",
+          uploading && "cursor-default",
         )}
       >
+        {/* Le pointillé n'apparaît que pendant le survol d'un fichier. */}
+        {drag && !uploading && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-2 rounded-[var(--radius-panel)] border border-dashed border-go/60 animate-fade-in"
+          />
+        )}
+
         <input
           ref={inputRef}
           type="file"
@@ -190,10 +219,14 @@ export function Uploader({ maxLabel, extractLabel, maxBytes, locale, t: strings 
 
         {uploading ? (
           <div className="w-full max-w-sm">
-            <div className="mb-3 flex items-center justify-center gap-2 text-sm text-chalk">
-              <UploadCloud className="h-5 w-5 text-go" aria-hidden="true" />
-              {fill(strings.uploading, { progress: formatPercent(progress, locale) })}
+            <div className="mb-4 flex items-center justify-center gap-2 text-sm text-chalk">
+              <UploadCloud className="h-4 w-4 text-go" aria-hidden="true" />
+              {fill(strings.uploading, {
+                progress: formatPercent(progress, locale),
+              })}
             </div>
+
+            {/* La jauge : une piste posée, un remplissage citron, chiffres tabulaires. */}
             <div
               role="progressbar"
               aria-label={strings.progressLabel}
@@ -201,51 +234,66 @@ export function Uploader({ maxLabel, extractLabel, maxBytes, locale, t: strings 
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuetext={formatPercent(progress, locale)}
-              className="h-2 w-full overflow-hidden rounded-full bg-panel2"
+              className="h-1.5 w-full overflow-hidden rounded-full bg-panel2"
             >
               <div
-                className="h-full w-full origin-left rtl:origin-right rounded-full bg-gradient-to-r from-go to-sky transition-transform duration-200 ease-out"
+                className="h-full w-full origin-left rounded-full bg-go transition-transform duration-200 ease-out rtl:origin-right"
                 style={{ transform: `scaleX(${progress / 100})` }}
               />
             </div>
-            <p className="mt-3 text-xs text-mist">{strings.keepOpen}</p>
-            {/*
-              Sortie de secours : une archive de 200 Mo sur une connexion
-              lente, c'est plusieurs minutes. Sans ce bouton, la seule issue
-              est de fermer l'onglet (et de perdre l'upload de toute façon).
-              `stopPropagation` : le clic ne doit pas ouvrir le sélecteur de
-              fichiers de la zone de dépôt.
-            */}
-            <div className="mt-4 flex justify-center">
+
+            <p className="mt-3 text-xs leading-relaxed text-faint">
+              {strings.keepOpen}
+            </p>
+
+            {/* Sortie de secours : un 200 Mo sur une connexion lente, c'est long. */}
+            <div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   cancel();
                 }}
-                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium text-chalk ring-1 ring-edge transition-colors hover:bg-panel2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-go/60"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-edge px-4 text-sm font-medium text-chalk transition-colors duration-150 hover:border-edge2 hover:bg-panel2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
                 {strings.cancel}
               </button>
             </div>
           </div>
         ) : (
           <>
-            <div
+            {/*
+ La caisse : un médaillon plat qui dessine le geste (une archive
+ qui tombe). Au survol du fichier, il passe au citron et le
+ contenu s'incline vers la zone de dépôt.
+ */}
+            <Archive
+              aria-hidden="true"
+              strokeWidth={1.4}
               className={cn(
-                "grid h-16 w-16 place-items-center rounded-2xl ring-1 transition-colors",
-                drag ? "bg-go/15 text-go ring-go/40" : "bg-panel2 text-mist ring-edge",
+                "h-9 w-9 transition-colors duration-200",
+                drag ? "text-go" : "text-mist group-hover:text-chalk",
               )}
-            >
-              <Archive className={cn("h-8 w-8", drag && "text-go")} />
-            </div>
-            <div>
-              <p className="text-base font-medium text-chalk">{strings.dropHint}</p>
-              <p className="mt-1 text-sm text-mist">
-                {fill(strings.formatsHint, { max: maxLabel, extract: extractLabel })}
+            />
+
+            <div className="max-w-md">
+              <p className="font-display text-lg font-medium text-chalk">
+                {strings.dropHint}
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-mist">
+                {fill(strings.formatsHint, {
+                  max: maxLabel,
+                  extract: extractLabel,
+                })}
               </p>
             </div>
+
+            {/* L'invite au clic : un contrôle, pas un second bouton plein. */}
+            <span className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-control)] border border-edge bg-panel px-4 text-sm font-medium text-chalk transition-colors duration-150 group-hover:border-go/60">
+              <UploadCloud className="h-4 w-4 text-go" aria-hidden="true" />
+              {strings.chooseFile}
+            </span>
           </>
         )}
       </div>
@@ -253,9 +301,12 @@ export function Uploader({ maxLabel, extractLabel, maxBytes, locale, t: strings 
       {error && (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2 rounded-xl bg-danger/10 p-3.5 text-sm text-danger ring-1 ring-danger/25 animate-fade-in"
+          className="mt-4 flex items-start gap-2.5 rounded-[var(--radius-panel)] border border-danger/40 bg-danger/10 p-3.5 text-sm leading-relaxed text-danger animate-fade-in"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertTriangle
+            className="mt-0.5 h-4 w-4 shrink-0"
+            aria-hidden="true"
+          />
           <span>{error}</span>
         </div>
       )}

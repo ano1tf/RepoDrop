@@ -32,7 +32,11 @@ import type { ConfigView } from "@/components/staff/HealthPanel";
 
 export async function generateMetadata() {
   const { t } = await getT();
-  return { title: t.staff.title, description: t.staff.lead, robots: { index: false, follow: false } };
+  return {
+    title: t.staff.title,
+    description: t.staff.lead,
+    robots: { index: false, follow: false },
+  };
 }
 
 export const dynamic = "force-dynamic";
@@ -40,7 +44,10 @@ export const dynamic = "force-dynamic";
 export default async function StaffPage() {
   ensureWorkerInit();
 
-  const [session, { locale, urlLocale, t }] = await Promise.all([getSession(), getT()]);
+  const [session, { locale, urlLocale, t }] = await Promise.all([
+    getSession(),
+    getT(),
+  ]);
   if (!session) redirect(localizePath("/login", urlLocale));
 
   // Trois états : « denied » (pas staff), « locked » (staff, mot de passe à
@@ -52,7 +59,12 @@ export default async function StaffPage() {
     return <NoAccess login={session.login} copy={t} />;
   }
   if (access === "locked") {
-    return <StaffGate login={session.login} copy={{ staff: t.staff, ui: t.ui, notFound: t.notFound }} />;
+    return (
+      <StaffGate
+        login={session.login}
+        copy={{ staff: t.staff, ui: t.ui, notFound: t.notFound }}
+      />
+    );
   }
 
   const pings = listPings(60);
@@ -87,7 +99,20 @@ export default async function StaffPage() {
   return (
     <StaffPanel
       locale={locale}
-      copy={{ staff: t.staff, ui: t.ui, notFound: t.notFound, errors: t.errors, activity: t.activity, discord: t.discord, system: t.system, nav: t.nav, refreshLabel: t.repos.refresh, lastPush: t.repos.lastPush, repoCreated: t.job.doneCreated, archiveLimit: t.importPage.limitBody }}
+      copy={{
+        staff: t.staff,
+        ui: t.ui,
+        notFound: t.notFound,
+        errors: t.errors,
+        activity: t.activity,
+        discord: t.discord,
+        system: t.system,
+        nav: t.nav,
+        refreshLabel: t.repos.refresh,
+        lastPush: t.repos.lastPush,
+        repoCreated: t.job.doneCreated,
+        archiveLimit: t.importPage.limitBody,
+      }}
       activity={activity}
       settings={{
         settings: discordSettingsView(getDiscordSettings()),
@@ -117,20 +142,25 @@ export default async function StaffPage() {
 /** Écran affiché à un compte connecté mais non staff : volontairement muet. */
 function NoAccess({ login, copy }: { login: string; copy: Dict }) {
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-col items-center gap-5 px-4 py-24 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-danger/10 text-danger ring-1 ring-danger/30">
-        <ShieldOff className="h-7 w-7" />
-      </span>
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">{copy.staff.restricted}</h1>
-        <p className="mt-2 text-sm text-mist">
-          <bdi className="font-semibold text-chalk">{login}</bdi>{" · "}{copy.errors.STAFF_DENIED}
-        </p>
-      </div>
+    <main className="mx-auto flex w-full max-w-[52ch] flex-1 flex-col justify-center px-4 py-24 sm:px-6">
+      <ShieldOff className="mb-5 h-5 w-5 text-danger" aria-hidden="true" />
+      <h1 className="font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.1rem)] font-medium leading-[1.15] tracking-tight text-chalk">
+        {copy.staff.restricted}
+      </h1>
+      <p className="mt-3 max-w-[46ch] text-lead leading-relaxed text-mist">
+        <bdi className="text-chalk">{login}</bdi>
+        {". "}
+        {copy.errors.STAFF_DENIED}
+      </p>
 
-      <LocaleLink href="/" className={buttonVariants({ variant: "secondary" })}>
-        {copy.notFound.back}
-      </LocaleLink>
+      <div className="mt-7">
+        <LocaleLink
+          href="/"
+          className={buttonVariants({ variant: "secondary" })}
+        >
+          {copy.notFound.back}
+        </LocaleLink>
+      </div>
     </main>
   );
 }

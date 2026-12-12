@@ -181,7 +181,7 @@ export const ja: Dict = {
 
   importPage: {
     title: "アーカイブをインポート",
-    dropTitle: "ここにアーカイブをドラッグして GitHub にプッシュ",
+    dropTitle: "アーカイブを置けば、GitHub に届きます。",
     lead: "コードを含む .rar、.zip、.tar（.tar.gz も可）をドロップしてください。GitHub へ何かを送る前に完全なプレビューが表示されます。",
     browseLead:
       "まずアカウントの中身を確認しますか？何も送信せずにリポジトリとその内容を閲覧できます。",
@@ -200,7 +200,8 @@ export const ja: Dict = {
     uploading: "アーカイブを送信中… {progress}",
     keepOpen: "このタブを閉じないでください。",
     dropHint: "アーカイブをここにドラッグするか、クリックして選択",
-    formatsHint: ".rar、.zip、.tar、.tar.gz — 最大 {max}（展開後 {extract}）",
+    chooseFile: "ファイルを選択",
+    formatsHint: ".rar、.zip、.tar、.tar.gz: 最大 {max}（展開後 {extract}）",
     errorFormat:
       "未対応の形式です：.rar、.zip、.tar、.tar.gz ファイルのみ受け付けます。",
     errorEmpty: "このファイルは空です。",

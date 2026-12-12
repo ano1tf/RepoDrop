@@ -2,7 +2,7 @@ import type { Dict } from "../types";
 
 /**
  * العربية — dictionnaire complet, écrit en arabe standard moderne.
- * L'interface passe en `dir="rtl"` : voir `dirOf()` et `<html dir>` dans le
+ * L'interface passe en `dir="rtl"`: voir `dirOf()` et `<html dir>` dans le
  * layout. Les marques latines (`.rar`, `GitHub`, `node_modules`) restent en
  * caractères latins, comme dans tout texte technique arabe.
  */
@@ -187,7 +187,7 @@ export const ar: Dict = {
 
   importPage: {
     title: "استيراد أرشيف",
-    dropTitle: "اسحب أرشيفك إلى هنا لدفعه إلى GitHub.",
+    dropTitle: "أسقط الأرشيف، وسيصل إلى GitHub.",
     lead: "أفلِت ملف .rar أو .zip أو .tar (وكذلك .tar.gz) يحتوي على شيفرتك. سترى معاينة كاملة قبل أي إرسال إلى GitHub.",
     browseLead:
       "أتريد أولاً رؤية ما هو موجود في حسابك؟ تصفَّح مستودعاتك ومحتواها دون إرسال أي شيء.",
@@ -206,7 +206,8 @@ export const ar: Dict = {
     uploading: "جارٍ إرسال الأرشيف… {progress}",
     keepOpen: "لا تغلق هذا التبويب.",
     dropHint: "اسحب أرشيفك إلى هنا أو انقر للتصفُّح",
-    formatsHint: ".rar و.zip و.tar و.tar.gz — {max} كحد أقصى ({extract} مفكوكة)",
+    chooseFile: "اختيار ملف",
+    formatsHint: ".rar و.zip و.tar و.tar.gz: {max} كحد أقصى ({extract} مفكوكة)",
     errorFormat:
       "صيغة غير مدعومة: تُقبل فقط ملفات .rar و.zip و.tar و.tar.gz.",
     errorEmpty: "هذا الملف فارغ.",

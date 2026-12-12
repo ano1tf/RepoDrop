@@ -19,7 +19,13 @@ import { fill } from "@/lib/i18n/format";
 import type { Dict } from "@/lib/i18n/types";
 import { cn } from "@/lib/utils";
 
-export function StaffGate({ login, copy }: { login: string; copy: Pick<Dict, "staff" | "ui" | "notFound"> }) {
+export function StaffGate({
+  login,
+  copy,
+}: {
+  login: string;
+  copy: Pick<Dict, "staff" | "ui" | "notFound">;
+}) {
   const localize = useLocalizedPath();
   const router = useRouter();
   const [password, setPassword] = useState("");
@@ -42,9 +48,7 @@ export function StaffGate({ login, copy }: { login: string; copy: Pick<Dict, "st
         error?: string;
       };
       if (!res.ok || !data.ok) {
-        setError(
-          data.error ?? fill(copy.ui.httpError, { status: res.status }),
-        );
+        setError(data.error ?? fill(copy.ui.httpError, { status: res.status }));
         setPassword("");
         setBusy(false);
         return;
@@ -59,8 +63,8 @@ export function StaffGate({ login, copy }: { login: string; copy: Pick<Dict, "st
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-col items-center gap-6 px-4 py-24">
-      <div className="w-full animate-fade-up rounded-2xl bg-panel p-6 text-center shadow-panel ring-1 ring-edge sm:p-8">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-violet-500/15 text-violet-200 ring-1 ring-violet-400/30">
+      <div className="w-full animate-fade-up rounded-[var(--radius-card)] bg-panel p-6 text-center border border-edge sm:p-8">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-[var(--radius-card)] bg-grape/12 text-grape border border-grape/40">
           <Lock className="h-6 w-6" />
         </span>
 
@@ -78,7 +82,7 @@ export function StaffGate({ login, copy }: { login: string; copy: Pick<Dict, "st
         <form onSubmit={onSubmit} className="mt-6 space-y-3 text-start">
           <label
             htmlFor="staff-password"
-            className="text-xs font-medium uppercase tracking-wider text-mist"
+            className="text-xs font-medium text-mist"
           >
             {copy.staff.panelPassword}
           </label>
@@ -91,11 +95,11 @@ export function StaffGate({ login, copy }: { login: string; copy: Pick<Dict, "st
             autoComplete="current-password"
             autoFocus
             required
-            className={cn(error && "ring-danger/50")}
+            className={cn(error && "border border-danger/50")}
           />
 
           {error && (
-            <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger ring-1 ring-danger/30">
+            <p className="rounded-[var(--radius-control)] bg-danger/10 px-3 py-2 text-xs text-danger border border-danger/30">
               {error}
             </p>
           )}
@@ -118,7 +122,7 @@ export function StaffGate({ login, copy }: { login: string; copy: Pick<Dict, "st
           </button>
         </form>
 
-        <p className="mt-4 text-xs leading-relaxed text-mist/80">
+        <p className="mt-4 text-xs leading-relaxed text-faint">
           {copy.staff.attemptLimit}
         </p>
       </div>

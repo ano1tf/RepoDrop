@@ -30,7 +30,10 @@ export default async function JobPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [session, { locale, urlLocale, t }] = await Promise.all([getSession(), getT()]);
+  const [session, { locale, urlLocale, t }] = await Promise.all([
+    getSession(),
+    getT(),
+  ]);
   if (!session) redirect(localizePath("/login", urlLocale));
 
   ensureWorkerInit();
@@ -40,7 +43,11 @@ export default async function JobPage({
 
   return (
     <main>
-      <JobView initialJob={localizeJob(job, locale)} strings={{ job: t.job, ui: t.ui, repos: t.repos, notFound: t.notFound }} locale={locale} />
+      <JobView
+        initialJob={localizeJob(job, locale)}
+        strings={{ job: t.job, ui: t.ui, repos: t.repos, notFound: t.notFound }}
+        locale={locale}
+      />
     </main>
   );
 }

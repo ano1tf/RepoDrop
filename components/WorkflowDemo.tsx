@@ -7,30 +7,30 @@
  * -------------------
  * - Elle **reçoit** un `.zip` : glissé-déposé ou choisi via le bouton.
  * - Elle lit **uniquement l'index de l'archive** (le répertoire central du
- *   ZIP), dans le navigateur : la liste des fichiers s'affiche, le contenu
- *   n'est jamais décompressé et **rien n'est envoyé au serveur**.
+ * ZIP), dans le navigateur : la liste des fichiers s'affiche, le contenu
+ * n'est jamais décompressé et **rien n'est envoyé au serveur**.
  * - Elle anime la préparation de l’aperçu local (barre de progression).
  * - Cliquer sur « Pousser sur GitHub » conduit à l’import après connexion.
- *   Le dépôt et la branche restent à choisir avant l’envoi vers GitHub.
+ * Le dépôt et la branche restent à choisir avant l’envoi vers GitHub.
  *
  * Architecture
  * ------------
  * - **Client Component** : l'interactivité est ici, pas dans le reste de la
- *   landing. Les Server Components environnants (hero, FAQ…) ne sont pas
- *   affectés.
+ * landing. Les Server Components environnants (hero, FAQ…) ne sont pas
+ * affectés.
  * - **Props minimales** : le composant ne reçoit que les ~28 chaînes
- *   réellement affichées (`components/workflow-demo/copy.ts`), pas le
- *   dictionnaire complet — un Client Component sérialise ses props dans le
- *   payload RSC.
+ * réellement affichées (`components/workflow-demo/copy.ts`), pas le
+ * dictionnaire complet — un Client Component sérialise ses props dans le
+ * payload RSC.
  * - **GSAP vit ailleurs** : `WorkflowDemoMotion` (client) charge
- *   `components/workflow-demo/timeline.ts` en import dynamique ; la
- *   chorégraphie n'est pas dans le bundle initial.
+ * `components/workflow-demo/timeline.ts` en import dynamique ; la
+ * chorégraphie n'est pas dans le bundle initial.
  * - **Rendu SSR complet** : sans JavaScript (ou avec `prefers-reduced-motion`)
- *   la démo reste l'illustration statique d'origine, jamais un squelette
- *   vide. Le balisage est déjà dans son état final.
+ * la démo reste l'illustration statique d'origine, jamais un squelette
+ * vide. Le balisage est déjà dans son état final.
  * - **Accessibilité** : la zone de dépôt a une alternative clavier (champ
- *   `<input type="file">` réel), la modale est un `dialog` modal, et la
- *   légende `sr-only` décrit la séquence aux lecteurs d'écran.
+ * `<input type="file">` réel), la modale est un `dialog` modal, et la
+ * légende `sr-only` décrit la séquence aux lecteurs d'écran.
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -43,9 +43,8 @@ import {
   GitBranch,
   Info,
   Loader2,
-  Lock,
   Rocket,
-  Sparkles,
+  ShieldCheck,
   UploadCloud,
 } from "lucide-react";
 import { WorkflowDemoMotion } from "@/components/WorkflowDemoMotion";
@@ -55,7 +54,12 @@ import { DEMO_INTERACT_EVENT } from "@/components/workflow-demo/events";
 import { readZipIndex, type ZipEntry } from "@/lib/zip-index";
 import { savePendingFile } from "@/lib/pending-import";
 import { demoRepository } from "@/lib/demo-repo";
-import { fill, formatBytes, formatNumber, formatPercent } from "@/lib/i18n/format";
+import {
+  fill,
+  formatBytes,
+  formatNumber,
+  formatPercent,
+} from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 import { useLocalizedPath } from "@/components/LocaleLink";
 
@@ -131,7 +135,9 @@ export function WorkflowDemo({
        */
       if (maxBytes !== undefined && file.size > maxBytes) {
         setPhase("error");
-        setError(fill(copy.dropTooLarge, { max: formatBytes(maxBytes, locale) }));
+        setError(
+          fill(copy.dropTooLarge, { max: formatBytes(maxBytes, locale) }),
+        );
         return;
       }
 
@@ -164,7 +170,7 @@ export function WorkflowDemo({
 
   /* ------------------------------------------------ animation d’aperçu --- */
   /* Transition vers l’aperçu local : seul l’index est lu, pas le contenu.
-     L’extraction a lieu sur le serveur, après connexion et envoi. */
+ L’extraction a lieu sur le serveur, après connexion et envoi. */
   useEffect(() => {
     if (phase !== "previewing") return;
     const timer = setInterval(() => {
@@ -231,51 +237,46 @@ export function WorkflowDemo({
 
   const displayName = fileName ?? copy.mockFile;
   const size = formatBytes(fileSize ?? Math.round(18.4 * 1024 ** 2), locale);
-  const displayMeta = fileSize === null || phase === "previewing" || ready
-    ? fill(copy.archiveMeta, { size, count: formatNumber(fileSize === null ? 1284 : fileCount, locale) })
-    : size;
+  const displayMeta =
+    fileSize === null || phase === "previewing" || ready
+      ? fill(copy.archiveMeta, {
+          size,
+          count: formatNumber(fileSize === null ? 1284 : fileCount, locale),
+        })
+      : size;
   const progressLabel = formatPercent(progress, locale);
 
   return (
-    <section aria-labelledby="workflow-demo-title" className="relative mt-9 w-full">
-      <div id={DEMO_ID} data-wd="panel" className="panel relative overflow-hidden">
-        {/* Filet lumineux supérieur + décor : grille estompée et halo froid. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-go/60 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 grid-bg opacity-30 mask-fade"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-sky/10 blur-[70px]"
-        />
-
-        <div className="relative p-4 sm:p-6">
+    <section aria-labelledby="workflow-demo-title" className="w-full">
+      <div
+        id={DEMO_ID}
+        data-wd="panel"
+        className="panel relative overflow-hidden shadow-raised"
+      >
+        <div className="relative p-4 sm:p-5">
           {/* ------------------------------------------------------- en-tête */}
-          <div data-wd-intro className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-go/10 px-2.5 py-1 text-[11px] font-medium text-go ring-1 ring-go/25">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              {copy.eyebrow}
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-mist">
-              <Lock className="h-3 w-3 shrink-0 text-go" aria-hidden="true" />
-              {copy.noAccount}
-            </span>
-          </div>
-
           <h3
             id="workflow-demo-title"
             data-wd-intro
-            className="max-w-xl text-base font-semibold leading-snug tracking-tight sm:text-lg"
+            className="max-w-lg font-display text-title font-medium leading-snug text-chalk"
           >
-            {copy.title}{" "}
-            <span className="text-gradient">{copy.titleAccent}</span>
+            {copy.title} <span className="text-mist">{copy.titleAccent}</span>
           </h3>
-          <p data-wd-intro className="mt-2 max-w-xl text-sm leading-relaxed text-mist">
+          <p
+            data-wd-intro
+            className="mt-1.5 max-w-xl text-sm leading-relaxed text-mist"
+          >
             {copy.lead}
+          </p>
+          <p
+            data-wd-intro
+            className="mt-2 inline-flex items-center gap-1.5 text-xs text-faint"
+          >
+            <ShieldCheck
+              className="h-3.5 w-3.5 shrink-0 text-go"
+              aria-hidden="true"
+            />
+            {copy.noAccount}
           </p>
 
           {/* --------------------------------------------------- étapes 1→3 */}
@@ -289,39 +290,46 @@ export function WorkflowDemo({
                 onDragLeave={onDragLeave}
                 onDrop={onDrop}
                 className={cn(
-                  "relative rounded-lg border border-edge/70 bg-panel2/70 p-2.5 transition-colors",
-                  dragging && "border-go/70 bg-go/[0.06]",
+                  "relative rounded-[var(--radius-panel)] border border-edge bg-ink2 p-2.5 transition-colors",
+                  dragging && "border border-go/70 bg-go/[0.06]",
                 )}
               >
                 {/* Halo de dépôt : superposition, jamais un changement de
-                    structure (GSAP anime la bordure de cette carte). */}
+ structure (GSAP anime la bordure de cette carte). */}
                 {dragging && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-lg border-2 border-dashed border-go/70"
+                    className="pointer-events-none absolute inset-0 rounded-[var(--radius-panel)] border-2 border-dashed border-go/70"
                   />
                 )}
 
                 <div className="flex items-center gap-2">
                   <span
                     data-wd="archive"
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-amber/10 text-amber ring-1 ring-amber/25 [will-change:transform]"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--radius-tag)] bg-amber/10 text-amber border border-amber/30 [will-change:transform]"
                   >
-                    <FileArchive data-wd="archive-icon" className="h-4 w-4" aria-hidden="true" />
+                    <FileArchive
+                      data-wd="archive-icon"
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p
                       data-wd="archive-name"
-                      className="truncate font-mono text-[11px] text-chalk"
+                      className="code truncate text-chalk"
                       title={displayName}
                     >
                       <bdi>{displayName}</bdi>
                     </p>
-                    <p data-wd="archive-meta" className="mt-0.5 truncate text-[10px] text-mist">
+                    <p
+                      data-wd="archive-meta"
+                      className="mt-0.5 truncate text-3xs text-mist"
+                    >
                       {displayMeta}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded bg-sky/10 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wide text-sky ring-1 ring-sky/25">
+                  <span className="shrink-0 rounded-[var(--radius-tag)] border border-edge bg-panel px-1.5 py-0.5 text-3xs font-medium text-faint">
                     {copy.localBadge}
                   </span>
                 </div>
@@ -333,17 +341,20 @@ export function WorkflowDemo({
                   )}
 
                   {phase === "reading" && (
-                    <p className="flex items-center gap-1.5 text-[11px] text-mist">
-                      <Loader2 className="h-3 w-3 animate-spin text-sky" aria-hidden="true" />
+                    <p className="flex items-center gap-1.5 text-xs text-mist">
+                      <Loader2
+                        className="h-3 w-3 animate-spin text-mist"
+                        aria-hidden="true"
+                      />
                       {copy.reading}
                     </p>
                   )}
 
                   {phase === "previewing" && (
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-[10px] text-mist">
+                      <div className="flex items-center justify-between gap-2 text-3xs text-mist">
                         <span>{copy.preparing}</span>
-                        <span className="font-mono tabular-nums">{progressLabel}</span>
+                        <span className="tabular">{progressLabel}</span>
                       </div>
                       <div
                         role="progressbar"
@@ -355,7 +366,7 @@ export function WorkflowDemo({
                         className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-panel2"
                       >
                         <div
-                          className="h-full w-full origin-left rounded-full bg-gradient-to-r from-go to-sky transition-transform duration-100 rtl:origin-right ease-linear"
+                          className="h-full w-full origin-left rounded-full bg-go transition-transform duration-100 rtl:origin-right ease-linear"
                           style={{ transform: `scaleX(${progress / 100})` }}
                         />
                       </div>
@@ -363,22 +374,29 @@ export function WorkflowDemo({
                   )}
 
                   {phase === "ready" && (
-                    <p className="flex items-center gap-1.5 text-[11px] text-go">
-                      <Check className="h-3 w-3 shrink-0" strokeWidth={3} aria-hidden="true" />
+                    <p className="flex items-center gap-1.5 text-xs text-go">
+                      <Check
+                        className="h-3 w-3 shrink-0"
+                        strokeWidth={3}
+                        aria-hidden="true"
+                      />
                       <span className="truncate">{copy.ready}</span>
                     </p>
                   )}
 
                   {phase === "error" && (
-                    <p role="alert" className="text-[11px] leading-snug text-danger">
+                    <p
+                      role="alert"
+                      className="text-xs leading-snug text-danger"
+                    >
                       {error ?? copy.dropError}
                     </p>
                   )}
 
                   {/* Les premiers fichiers de l'archive : la preuve que
-                      l'index a bien été lu, localement. */}
+ l'index a bien été lu, localement. */}
                   {entries.length > 0 && (
-                    <ul className="mt-1.5 max-h-16 space-y-0.5 overflow-y-auto font-mono text-[10px] text-mist">
+                    <ul className="code mt-1.5 max-h-16 space-y-0.5 overflow-y-auto text-faint">
                       {entries.slice(0, 8).map((e) => (
                         <li key={e.name} className="truncate">
                           <bdi>{e.name}</bdi>
@@ -389,10 +407,10 @@ export function WorkflowDemo({
                 </div>
 
                 {/*
-                  Champ réel : masqué (il ne doit pas apparaître dans la
-                  mise en page), mais activable par le bouton ci-dessus —
-                  c'est lui qui donne l'accès clavier et les lecteurs d'écran.
-                */}
+ Champ réel : masqué (il ne doit pas apparaître dans la
+ mise en page), mais activable par le bouton ci-dessus —
+ c'est lui qui donne l'accès clavier et les lecteurs d'écran.
+ */}
                 <input
                   ref={inputRef}
                   id={DROP_INPUT_ID}
@@ -411,30 +429,37 @@ export function WorkflowDemo({
             </DemoCard>
 
             <DemoCard step={formatNumber(2, locale)} label={copy.step2}>
-              <div className="rounded-lg border border-edge/70 bg-panel2/70 p-2.5">
-                <div className="flex h-8 items-end gap-[3px]" aria-hidden="true">
-                  {[38, 62, 46, 78, 55, 88, 70, 95, 60, 84, 48, 72].map((h, i) => (
-                    <span
-                      key={i}
-                      data-wd="bar"
-                      className="w-full origin-bottom rounded-sm bg-gradient-to-t from-go/20 to-go/80"
-                      style={{ height: `${Math.round(h / 3.4)}px` }}
-                    />
-                  ))}
+              <div className="rounded-[var(--radius-panel)] border border-edge bg-ink2 p-2.5">
+                <div
+                  className="flex h-8 items-end gap-[3px]"
+                  aria-hidden="true"
+                >
+                  {[38, 62, 46, 78, 55, 88, 70, 95, 60, 84, 48, 72].map(
+                    (h, i) => (
+                      <span
+                        key={i}
+                        data-wd="bar"
+                        className="w-full origin-bottom rounded-sm bg-go/75"
+                        style={{ height: `${Math.round(h / 3.4)}px` }}
+                      />
+                    ),
+                  )}
                 </div>
-                <p className="mt-1 flex items-center gap-1 truncate font-mono text-[10px] text-go">
+                <p className="mt-1 flex items-center gap-1 truncate text-3xs text-go">
                   <Check
                     data-wd="scan-check"
                     className="h-2.5 w-2.5 shrink-0"
                     aria-hidden="true"
                   />
-                  <span data-wd="scan-label" className="truncate">{copy.scan}</span>
+                  <span data-wd="scan-label" className="truncate">
+                    {copy.scan}
+                  </span>
                 </p>
               </div>
             </DemoCard>
 
             <DemoCard step={formatNumber(3, locale)} label={copy.step3}>
-              <div className="rounded-lg border border-edge/70 bg-panel2/70 p-2.5 font-mono text-[10px] leading-4">
+              <div className="code rounded-[var(--radius-panel)] border border-edge bg-ink2 p-2.5 leading-5">
                 <RepoLine name="src/" depth={0} dir />
                 <RepoLine name="index.ts" depth={1} />
                 <RepoLine name="package.json" depth={0} />
@@ -445,9 +470,9 @@ export function WorkflowDemo({
           {/* Réassurance : l'archive ne quitte pas le navigateur. */}
           <p
             data-wd-intro
-            className="mt-3 flex items-center gap-1.5 text-[11px] leading-snug text-mist"
+            className="mt-3 flex items-center gap-1.5 text-xs leading-snug text-mist"
           >
-            <Info className="h-3 w-3 shrink-0 text-sky/80" aria-hidden="true" />
+            <Info className="h-3 w-3 shrink-0 text-faint" aria-hidden="true" />
             <span>{copy.localNote}</span>
           </p>
 
@@ -456,16 +481,16 @@ export function WorkflowDemo({
             <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-edge" />
             <span
               data-wd="rail-fill"
-              className="absolute inset-x-0 top-1/2 h-px origin-left -translate-y-1/2 bg-gradient-to-r from-go via-go/80 to-sky rtl:origin-right"
+              className="absolute inset-x-0 top-1/2 h-px origin-left -translate-y-1/2 bg-go rtl:origin-right"
             />
             <span data-wd="comet" className="absolute inset-0">
               <span
                 data-wd="trail"
-                className="absolute top-1/2 h-[3px] w-16 origin-right -translate-x-full -translate-y-1/2 scale-x-0 rounded-full bg-gradient-to-r from-go/0 via-go/40 to-go/90 blur-[2px] rtl:origin-left rtl:translate-x-0"
+                className="absolute top-1/2 h-[2px] w-16 origin-right -translate-x-full -translate-y-1/2 scale-x-0 rounded-full bg-go/50 rtl:origin-left rtl:translate-x-0"
               />
               <span
                 data-wd="dot"
-                className="absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-go shadow-[0_0_10px_2px_rgba(52,211,153,0.65)]"
+                className="absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-go"
               />
             </span>
           </div>
@@ -473,31 +498,32 @@ export function WorkflowDemo({
           {/* ------------------------------------------------------- résultat */}
           <div
             data-wd="result"
-            className="relative mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 overflow-hidden rounded-lg bg-go/[0.07] px-3 py-2 ring-1 ring-go/20"
+            className="relative mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 overflow-hidden rounded-[var(--radius-panel)] border border-edge bg-panel2 px-3 py-2"
           >
             <span
               data-wd="result-check"
               aria-hidden="true"
-              className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-go text-ink"
+              className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-go text-onaccent"
             >
               <Check className="h-3 w-3" strokeWidth={3} />
             </span>
 
             {ready ? (
               <>
-                <span className="truncate text-[11px] font-semibold text-go">
+                <span className="truncate text-xs font-medium text-go">
                   {copy.ready}
                 </span>
-                <span className="min-w-0 truncate font-mono text-[11px] text-mist">
+                <span className="code min-w-0 truncate text-mist">
                   {readyMeta}
                 </span>
                 <button
                   type="button"
                   onClick={() => {
-                    if (authenticated) window.location.assign(localize("/import"));
+                    if (authenticated)
+                      window.location.assign(localize("/import"));
                     else setModalOpen(true);
                   }}
-                  className="ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-go px-2.5 py-1.5 text-[11px] font-semibold text-ink transition-colors hover:bg-[#4ee2ac]"
+                  className="ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-panel)] bg-go px-2.5 py-1.5 text-xs font-medium text-onaccent transition-colors hover:bg-godeep"
                 >
                   <Rocket className="h-3 w-3" aria-hidden="true" />
                   {copy.pushCta}
@@ -505,22 +531,28 @@ export function WorkflowDemo({
               </>
             ) : (
               <>
-                <span dir="ltr" className="inline-flex min-w-0 items-center font-mono text-[11px]">
+                <span
+                  dir="ltr"
+                  className="code inline-flex min-w-0 items-center"
+                >
                   <span className="shrink-0 text-mist">{`github.com/${exampleRepo.owner}/`}</span>
-                  <span className="truncate font-semibold text-go">{exampleRepo.name}</span>
+                  <span className="truncate font-medium text-go">
+                    {exampleRepo.name}
+                  </span>
                 </span>
-                <span className="flex items-center gap-1 font-mono text-[11px] text-mist">
+                <span className="flex items-center gap-1 text-xs text-mist">
                   <GitBranch className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span className="truncate">{copy.pushed}</span>
                 </span>
               </>
             )}
 
-            {/* Reflet qui balaie le bandeau au moment du verdict. */}
+            {/* Le bandeau gagne sa surface au verdict : plus de reflet ni de
+ balayage, seulement une teinte de succès qui gagne en opacité. */}
             <span
               data-wd="result-shine"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -left-1/4 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-go/25 to-transparent"
+              className="pointer-events-none absolute inset-0 rounded-[var(--radius-panel)] bg-go/[0.06] opacity-0"
             />
           </div>
 
@@ -568,24 +600,29 @@ function DropHint({
 }) {
   return (
     <div className="flex flex-col items-center gap-1.5 py-1 text-center">
-      <p className="flex items-center gap-1.5 text-[11px] leading-snug text-mist">
-        <UploadCloud className="h-3 w-3 shrink-0 text-go/80" aria-hidden="true" />
+      <p className="flex items-center gap-1.5 text-xs leading-snug text-mist">
+        <UploadCloud
+          className="h-3 w-3 shrink-0 text-go/80"
+          aria-hidden="true"
+        />
         <span className="min-w-0">{copy.dropHint}</span>
       </p>
       {/*
-        CTA primaire, centré : c'est l'appel à l'action principal de la démo
-        (et de la landing). Il ouvre le vrai `<input type="file">` masqué —
-        clic, clavier et lecteurs d'écran passent par le même chemin.
-      */}
+ CTA primaire, centré : c'est l'appel à l'action principal de la démo
+ (et de la landing). Il ouvre le vrai `<input type="file">` masqué —
+ clic, clavier et lecteurs d'écran passent par le même chemin.
+ */}
       <button
         type="button"
         onClick={onBrowse}
-        className="mt-0.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-go px-3 py-2 text-[11px] font-semibold text-ink shadow-[0_0_24px_-10px_rgba(52,211,153,0.7)] transition-colors hover:bg-[#4ee2ac] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-go/60"
+        className="mt-0.5 inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-panel)] bg-go px-3 py-2 text-xs font-medium text-onaccent transition-colors hover:bg-godeep focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-go"
       >
         <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
         {copy.dropCta}
       </button>
-      <span className="text-[9px] leading-snug text-mist/70">{copy.dropBrowse}</span>
+      <span className="text-3xs leading-snug text-faint">
+        {copy.dropBrowse}
+      </span>
     </div>
   );
 }
@@ -608,20 +645,18 @@ function DemoCard({
   return (
     <div
       data-wd="step"
-      className="relative flex flex-col rounded-xl bg-ink/60 p-2.5 ring-1 ring-edge"
+      className="relative flex flex-col rounded-[var(--radius-panel)] bg-ink2 p-2.5 border border-edge"
     >
       <span
         data-wd="halo"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-go/45 shadow-[0_0_28px_-12px_rgba(52,211,153,0.7)]"
+        className="pointer-events-none absolute inset-0 rounded-[var(--radius-panel)] border border-go/50 opacity-0"
       />
       <div className="relative mb-1.5 flex items-center gap-1.5">
-        <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-panel2 font-mono text-[9px] font-bold text-mist ring-1 ring-edge">
+        <span className="code grid h-4 w-4 shrink-0 place-items-center rounded-[3px] border border-edge bg-ink text-[0.5625rem] text-faint">
           {step}
         </span>
-        <span className="truncate text-[11px] font-medium text-chalk/90">
-          {label}
-        </span>
+        <span className="truncate text-xs font-medium text-chalk">{label}</span>
       </div>
       <div className="relative flex-1">{children}</div>
     </div>
@@ -638,7 +673,11 @@ function RepoLine({
   depth: number;
   dir?: boolean;
 }) {
-  const Icon = dir ? FolderArchive : name.endsWith(".json") ? FileJson2 : FileCode2;
+  const Icon = dir
+    ? FolderArchive
+    : name.endsWith(".json")
+      ? FileJson2
+      : FileCode2;
 
   return (
     <div data-wd="line" className="flex items-center gap-1">
@@ -646,11 +685,15 @@ function RepoLine({
         aria-hidden="true"
         className={cn(
           "h-2.5 w-2.5 shrink-0",
-          dir ? "text-sky/80" : name.endsWith(".json") ? "text-amber/80" : "text-mist/80",
+          dir
+            ? "text-chalk"
+            : name.endsWith(".json")
+              ? "text-amber/80"
+              : "text-faint",
         )}
       />
       <span
-        className={cn("truncate", dir ? "text-sky/85" : "text-mist")}
+        className={cn("truncate", dir ? "text-chalk" : "text-mist")}
         style={{ paddingInlineStart: depth * 6 }}
       >
         {name}

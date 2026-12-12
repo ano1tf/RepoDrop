@@ -182,7 +182,7 @@ export const nl: Dict = {
 
   importPage: {
     title: "Een archief importeren",
-    dropTitle: "Sleep je archief hierheen om het naar GitHub te pushen.",
+    dropTitle: "Sleep je bestand. Het staat op GitHub.",
     lead: "Sleep een .rar-, .zip- of .tar-bestand (ook .tar.gz) met je code erin. Je ziet een volledig voorbeeld voordat er iets naar GitHub gaat.",
     browseLead:
       "Wil je eerst zien wat er al in je account staat? Blader door je repo's en hun inhoud zonder iets te versturen.",
@@ -201,7 +201,8 @@ export const nl: Dict = {
     uploading: "Archief wordt verzonden… {progress}",
     keepOpen: "Sluit dit tabblad niet.",
     dropHint: "Sleep je archief hierheen of klik om te bladeren",
-    formatsHint: ".rar, .zip, .tar & .tar.gz — max. {max} ({extract} uitgepakt)",
+    chooseFile: "Kies een bestand",
+    formatsHint: ".rar, .zip, .tar & .tar.gz: max. {max} ({extract} uitgepakt)",
     errorFormat:
       "Niet-ondersteund formaat: alleen .rar-, .zip-, .tar- en .tar.gz-bestanden worden geaccepteerd.",
     errorEmpty: "Dit bestand is leeg.",

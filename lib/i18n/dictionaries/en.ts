@@ -1,7 +1,7 @@
 import type { Dict } from "../types";
 
 /**
- * English. Terminologie alignée sur le produit : « push » et « repo » restent
+ * English. Terminologie alignée sur le produit: « push » et « repo » restent
  * des mots anglais, « archive » est conservé (plus court que « compressed
  * file » et compris de tous les publics visés).
  */
@@ -186,7 +186,7 @@ export const en: Dict = {
 
   importPage: {
     title: "Import an archive",
-    dropTitle: "Drag your archive here to push it to GitHub.",
+    dropTitle: "Drop your archive. It lands on GitHub.",
     lead: "Drop a .rar, .zip or .tar file (also .tar.gz) containing your code. You will see a full preview before anything is sent to GitHub.",
     browseLead:
       "Want to look at what is already on your account first? Browse your repos and their content without sending anything.",
@@ -205,7 +205,8 @@ export const en: Dict = {
     uploading: "Uploading the archive… {progress}",
     keepOpen: "Do not close this tab.",
     dropHint: "Drag your archive here, or click to browse",
-    formatsHint: ".rar, .zip, .tar & .tar.gz — {max} max ({extract} extracted)",
+    chooseFile: "Choose a file",
+    formatsHint: ".rar, .zip, .tar & .tar.gz: {max} max ({extract} extracted)",
     errorFormat:
       "Unsupported format: only .rar, .zip, .tar and .tar.gz files are accepted.",
     errorEmpty: "This file is empty.",

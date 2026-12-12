@@ -181,7 +181,7 @@ export const ko: Dict = {
 
   importPage: {
     title: "압축 파일 가져오기",
-    dropTitle: "여기로 아카이브를 드래그하여 GitHub에 푸시하세요.",
+    dropTitle: "압축 파일을 놓으면 GitHub에 올라갑니다.",
     lead: "코드가 담긴 .rar, .zip 또는 .tar(.tar.gz 포함) 파일을 끌어다 놓으세요. GitHub로 무엇이든 보내기 전에 전체 미리보기를 볼 수 있습니다.",
     browseLead:
       "먼저 계정에 무엇이 있는지 보고 싶나요? 아무것도 보내지 않고 저장소와 내용을 살펴보세요.",
@@ -200,7 +200,8 @@ export const ko: Dict = {
     uploading: "압축 파일 전송 중… {progress}",
     keepOpen: "이 탭을 닫지 마세요.",
     dropHint: "압축 파일을 여기로 끌거나 클릭하여 찾아보세요",
-    formatsHint: ".rar, .zip, .tar 및 .tar.gz — 최대 {max}(압축 해제 후 {extract})",
+    chooseFile: "파일 선택",
+    formatsHint: ".rar, .zip, .tar 및 .tar.gz: 최대 {max}(압축 해제 후 {extract})",
     errorFormat:
       "지원하지 않는 형식입니다: .rar, .zip, .tar, .tar.gz 파일만 허용됩니다.",
     errorEmpty: "이 파일은 비어 있습니다.",
