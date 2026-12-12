@@ -118,10 +118,10 @@ export default async function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-16 border-t pt-8">
+        <div className="mt-16 border-t border-edge pt-8">
           <LocaleLink
             href="/"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-mist transition-colors duration-150 hover:text-go"
           >
             <span aria-hidden="true" className="inline-block rtl:rotate-180">
               ←

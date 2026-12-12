@@ -28,6 +28,7 @@ import {
   SITE_GOOGLE_SITE_VERIFICATION,
   SITE_NAME,
   SITE_SAME_AS,
+  SITE_THEME_COLOR,
   twitterHandleFields,
 } from "@/lib/seo";
 import { LOCALES } from "@/lib/i18n/locales";
@@ -173,7 +174,7 @@ describe("buildManifest", () => {
     expect(m.description).toBe(SITE_DESCRIPTION);
     expect(m.lang).toBe("fr");
     expect(m.start_url).toBe("/");
-    expect(m.theme_color).toBe("#080b12");
+    expect(m.theme_color).toBe(SITE_THEME_COLOR);
     expect(m.icons?.length).toBeGreaterThan(0);
     expect(await manifestRoute(new Request("https://repodrop.test/manifest.webmanifest")).json()).toEqual(m);
   });

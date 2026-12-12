@@ -48,7 +48,7 @@ export const fr = {
     heroTitleLine1: "Vos archives de code,",
     heroTitleLine2: "sur GitHub en un glisser-déposer.",
     heroBody:
-      "recevez un .rar, un .zip ou un .tar de projet ? connectez github, déposez l'archive, choisissez le dépôt : c'est poussé. sans terminal, sans clone, sans configuration.",
+      "Recevez un .rar, un .zip ou un .tar de projet ? Connectez GitHub, déposez l'archive, choisissez le dépôt : c'est poussé. Sans terminal, sans clone, sans configuration.",
     ctaStart: "Commencer avec GitHub",
     ctaImport: "Importer une archive",
     ctaHow: "Comment ça marche",

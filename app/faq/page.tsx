@@ -101,7 +101,7 @@ export default async function FaqPage() {
           <div className="mt-10 divide-y divide-edge border-y border-edge">
             {faqItems.map((item) => (
               <details key={item.question} className="group">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[text-[15px]] font-medium text-chalk transition-colors hover:text-go [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[15px] font-medium text-chalk transition-colors hover:text-go [&::-webkit-details-marker]:hidden">
                   <span>{item.question}</span>
                   <ChevronDown
                     aria-hidden="true"

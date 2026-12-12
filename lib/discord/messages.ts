@@ -2,15 +2,18 @@
  * Construction des messages Discord (embeds).
  *
  * Fichier 100 % pur : aucune dépendance réseau ni base — tout est testable.
- * Les couleurs reprennent la palette du site (vert = OK, rouge = HS,
- * bleu = info) pour que le canal Discord reste lisible d'un coup d'œil.
+ * Les couleurs reprennent la palette du site — citron vert de marque pour un
+ * push réussi, vert-de-gris pour l'information, ambre pour l'avertissement,
+ * vermillon pour la panne — afin que le canal Discord se lise d'un coup d'œil
+ * dans la même langue que les écrans. Ce sont les seules valeurs de couleur du
+ * fichier ; elles suivent les jetons de `app/globals.css`.
  */
 
 export const COLORS = {
-  ok: 0x34d399,
-  down: 0xf87171,
-  info: 0x38bdf8,
-  warn: 0xfbbf24,
+  ok: 0xc8f135 /* --color-go (#C8F135) — la marque dit « poussé » */,
+  down: 0xf27567 /* --color-danger (#F27567) */,
+  info: 0x5fd3ae /* --color-sky (#5FD3AE) — « reçu, en attente » */,
+  warn: 0xfcc05c /* --color-amber (#FCC05C) */,
 } as const;
 
 export interface EmbedField {
@@ -83,15 +86,27 @@ export function buildHeartbeatPayload(
         : "🏓 Ping RepoDrop — site en ligne",
     color: down ? COLORS.down : COLORS.ok,
     fields: [
-      { name: "Réponse", value: down ? `HS (${probe.error ?? "injoignable"})` : "OK", inline: true },
+      {
+        name: "Réponse",
+        value: down ? `HS (${probe.error ?? "injoignable"})` : "OK",
+        inline: true,
+      },
       { name: "Latence", value: latencyLabel(probe.latencyMs), inline: true },
-      { name: "HTTP", value: probe.status ? String(probe.status) : "—", inline: true },
+      {
+        name: "HTTP",
+        value: probe.status ? String(probe.status) : "—",
+        inline: true,
+      },
       {
         name: "Disponibilité 24 h",
         value: pct(ctx.uptimePct),
         inline: true,
       },
-      { name: "Latence moyenne 24 h", value: latencyLabel(ctx.avgLatencyMs), inline: true },
+      {
+        name: "Latence moyenne 24 h",
+        value: latencyLabel(ctx.avgLatencyMs),
+        inline: true,
+      },
       { name: "Push 24 h", value: String(ctx.pushes24h), inline: true },
       { name: "URL sondée", value: probe.url, inline: false },
     ],
@@ -151,8 +166,16 @@ export function buildPushPayload(e: PushEventInfo): DiscordPayload {
       { name: "Utilisateur", value: e.login, inline: true },
       { name: "Dépôt", value: e.repo ?? "—", inline: true },
       { name: "Branche", value: e.branch ?? "—", inline: true },
-      { name: "Commit", value: e.sha ? `\`${e.sha.slice(0, 7)}\`` : "—", inline: true },
-      { name: "Fichiers", value: e.files !== undefined ? String(e.files) : "—", inline: true },
+      {
+        name: "Commit",
+        value: e.sha ? `\`${e.sha.slice(0, 7)}\`` : "—",
+        inline: true,
+      },
+      {
+        name: "Fichiers",
+        value: e.files !== undefined ? String(e.files) : "—",
+        inline: true,
+      },
       { name: "Volume", value: formatBytesFr(e.bytes), inline: true },
       { name: "Archive", value: e.filename ?? "—", inline: false },
       { name: "Quand", value: when, inline: false },
@@ -161,7 +184,11 @@ export function buildPushPayload(e: PushEventInfo): DiscordPayload {
     timestamp: new Date(e.at).toISOString(),
   };
   if (!e.ok && e.error) {
-    embed.fields?.push({ name: "Erreur", value: e.error.slice(0, 400), inline: false });
+    embed.fields?.push({
+      name: "Erreur",
+      value: e.error.slice(0, 400),
+      inline: false,
+    });
   }
   if (e.ok && e.repo) {
     embed.url = `https://github.com/${e.repo}${e.branch ? `/tree/${e.branch}` : ""}`;

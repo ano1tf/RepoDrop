@@ -95,6 +95,37 @@ describe("dictionnaires", () => {
     }
   });
 
+  it("ne laisse aucune phrase du français commencer par une minuscule", () => {
+    // Une phrase d'interface commence par une majuscule. Ce garde-fou vient
+    // d'une rechute réelle : une passe de réécriture avait recollé le corps du
+    // hero en minuscules (« recevez un .rar… connectez github… »), et aucun test
+    // ne l'avait vu — les tests de clés ne lisent pas la typographie.
+    // Les fragments qui ne sont pas des phrases sont exclus nommément : ils
+    // s'affichent après un libellé, une puce ou un chiffre, jamais en tête.
+    const fragments = new Set([
+      "sur GitHub en un glisser-déposer.",
+      "formats d'archives",
+      "ligne de commande",
+      "tout se fait au clic",
+      "du dépôt au push",
+      "interface et messages",
+      "ou choisissez un fichier",
+      "chemins vérifiés, .git et liens écartés.",
+      "aperçu, choix du dépôt, puis push.",
+      "aperçu inclus",
+      "langues",
+      "et sûr",
+      "commit {sha}",
+      "dépôt créé",
+      "mon-projet.zip",
+    ]);
+    const lowercased = [...flatten(DICTIONARIES[DEFAULT_LOCALE])].filter(
+      ([, value]) =>
+        /^[a-zàâäéèêëîïôöùûüçœ]/.test(value) && !fragments.has(value),
+    );
+    expect(lowercased).toEqual([]);
+  });
+
   it("n'a aucune valeur vide", () => {
     for (const l of LOCALES) {
       for (const [key, value] of flatten(DICTIONARIES[l.code])) {

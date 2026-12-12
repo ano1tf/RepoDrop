@@ -324,12 +324,12 @@ export function WorkflowDemo({
                     </p>
                     <p
                       data-wd="archive-meta"
-                      className="mt-0.5 truncate text-[text-3xs] text-mist"
+                      className="mt-0.5 truncate text-3xs text-mist"
                     >
                       {displayMeta}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-[var(--radius-tag)] border border-edge bg-panel px-1.5 py-0.5 text-[text-3xs] font-medium text-faint">
+                  <span className="shrink-0 rounded-[var(--radius-tag)] border border-edge bg-panel px-1.5 py-0.5 text-3xs font-medium text-faint">
                     {copy.localBadge}
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export function WorkflowDemo({
 
                   {phase === "previewing" && (
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-[text-3xs] text-mist">
+                      <div className="flex items-center justify-between gap-2 text-3xs text-mist">
                         <span>{copy.preparing}</span>
                         <span className="tabular">{progressLabel}</span>
                       </div>
@@ -445,7 +445,7 @@ export function WorkflowDemo({
                     ),
                   )}
                 </div>
-                <p className="mt-1 flex items-center gap-1 truncate text-[text-3xs] text-go">
+                <p className="mt-1 flex items-center gap-1 truncate text-3xs text-go">
                   <Check
                     data-wd="scan-check"
                     className="h-2.5 w-2.5 shrink-0"
@@ -620,7 +620,7 @@ function DropHint({
         <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
         {copy.dropCta}
       </button>
-      <span className="text-[text-3xs] leading-snug text-faint">
+      <span className="text-3xs leading-snug text-faint">
         {copy.dropBrowse}
       </span>
     </div>

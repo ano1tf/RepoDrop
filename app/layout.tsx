@@ -14,6 +14,7 @@ import {
   SITE_KEYWORDS,
   SITE_NAME,
   SITE_OG_IMAGE,
+  SITE_THEME_COLOR,
   SITE_TWITTER_IMAGE,
   twitterHandleFields,
 } from "@/lib/seo";
@@ -93,7 +94,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#080b12",
+  themeColor: SITE_THEME_COLOR,
   colorScheme: "dark",
   // Contenu repoussé hors des zones notch/indicateur (utilisé avec
   // env(safe-area-inset-*) dans le header/footer).

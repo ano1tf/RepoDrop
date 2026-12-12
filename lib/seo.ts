@@ -22,6 +22,16 @@ import { localizePath } from "./i18n/navigation";
 
 export const SITE_NAME = "RepoDrop";
 
+/**
+ * Couleur de marque, en clair et en hexadécimal : le pin `#0F1A14`.
+ *
+ * Elle doit rester la version sRGB de `--color-ink` dans `app/globals.css`.
+ * Elle apparaît dans le manifeste PWA et dans `themeColor` (barre du système) ;
+ * la recopier à trois endroits avait laissé l'ancien noir en place lors de la
+ * refonte. Passer par cette constante à chaque usage évite la rechute.
+ */
+export const SITE_THEME_COLOR = "#0F1A14";
+
 export const SITE_DEFAULT_TITLE =
   "RepoDrop — Importez vos archives .rar, .zip et .tar sur GitHub";
 
@@ -69,7 +79,8 @@ export const SITE_TWITTER_HANDLE = process.env.NEXT_PUBLIC_TWITTER_HANDLE ?? "";
  * test qui doit rester sur son propre jeton.
  */
 export const SITE_GOOGLE_SITE_VERIFICATION =
-  process.env.GOOGLE_SITE_VERIFICATION ?? "7AQ_yCc-DFuI95AFEHuKT6a3Pi5xPaS9YFqr7oop7ko";
+  process.env.GOOGLE_SITE_VERIFICATION ??
+  "7AQ_yCc-DFuI95AFEHuKT6a3Pi5xPaS9YFqr7oop7ko";
 
 /**
  * Jeton de vérification Bing Webmaster Tools (`<meta name="msvalidate.01">`).
@@ -240,9 +251,7 @@ export function buildPageMetadata(opts: {
               ...(opts.article.section
                 ? { section: opts.article.section }
                 : {}),
-              ...(opts.article.tags?.length
-                ? { tags: opts.article.tags }
-                : {}),
+              ...(opts.article.tags?.length ? { tags: opts.article.tags } : {}),
             },
           }
         : {}),
@@ -319,12 +328,14 @@ export interface FaqItem {
  */
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    question: "Comment mettre une archive .rar ou .zip sur GitHub sans utiliser Git ?",
+    question:
+      "Comment mettre une archive .rar ou .zip sur GitHub sans utiliser Git ?",
     answer:
       "Connectez votre compte GitHub sur RepoDrop, glissez-déposez votre fichier .rar, .zip, .tar ou .tar.gz, vérifiez l'aperçu des fichiers extraits puis choisissez un nouveau dépôt ou un dépôt existant. RepoDrop crée le commit et pousse le code directement sous votre identité GitHub, sans terminal ni ligne de commande.",
   },
   {
-    question: "Quels formats d'archives et quelles tailles sont pris en charge ?",
+    question:
+      "Quels formats d'archives et quelles tailles sont pris en charge ?",
     answer:
       "RepoDrop accepte nativement les archives .rar (RAR4 et RAR5), .zip, .tar, .tar.gz et .tgz, détectées par leurs octets magiques côté serveur. Par défaut, une archive peut peser jusqu'à 200 Mo compressés (500 Mo décompressés et 20 000 fichiers).",
   },
@@ -334,12 +345,14 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       "Non. Votre jeton OAuth GitHub est conservé uniquement dans un cookie httpOnly chiffré (JWE A256GCM) dans votre navigateur : il n'est jamais écrit en base de données ni dans les journaux. Les fichiers extraits résident dans un espace temporaire isolé puis sont purgés automatiquement après le push.",
   },
   {
-    question: "Puis-je envoyer une archive vers un dépôt GitHub existant sans écraser mon travail ?",
+    question:
+      "Puis-je envoyer une archive vers un dépôt GitHub existant sans écraser mon travail ?",
     answer:
       "Oui. Vous pouvez créer un dépôt neuf (public ou privé), pousser sur une branche dédiée d'un dépôt existant afin de préserver la branche principale, ou choisir explicitement l'option de remplacement complet du code avec confirmation.",
   },
   {
-    question: "Que deviennent le dossier racine unique et node_modules lors de l'import ?",
+    question:
+      "Que deviennent le dossier racine unique et node_modules lors de l'import ?",
     answer:
       "Lorsque l'archive contient un unique dossier englobant (par exemple mon-projet/), RepoDrop propose de le retirer automatiquement pour placer vos fichiers directement à la racine du dépôt. Les dossiers node_modules, .git embarqués et fichiers système superflus (.DS_Store, __MACOSX) sont écartés par défaut.",
   },
@@ -398,7 +411,8 @@ function parseHttpOrigin(raw: string | undefined): URL | null {
   if (!raw) return null;
   try {
     const parsed = new URL(raw.trim());
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:")
+      return null;
     if (NON_ROUTABLE_HOSTS.has(stripPort(parsed.host))) return null;
     return parsed;
   } catch {
@@ -543,7 +557,12 @@ export function buildRobots(baseUrl: string): MetadataRoute.Robots {
  * en `purpose: "any maskable"` sur la même entrée) pour que le rognage Android
  * s'applique à la version déjà margée.
  */
-export function buildManifest(copy?: Pick<MetadataRoute.Manifest, "name" | "description" | "lang" | "dir" | "start_url">): MetadataRoute.Manifest {
+export function buildManifest(
+  copy?: Pick<
+    MetadataRoute.Manifest,
+    "name" | "description" | "lang" | "dir" | "start_url"
+  >,
+): MetadataRoute.Manifest {
   return {
     name: SITE_DEFAULT_TITLE,
     short_name: SITE_NAME,
@@ -552,8 +571,8 @@ export function buildManifest(copy?: Pick<MetadataRoute.Manifest, "name" | "desc
     id: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#080b12",
-    theme_color: "#080b12",
+    background_color: SITE_THEME_COLOR,
+    theme_color: SITE_THEME_COLOR,
     lang: DEFAULT_LOCALE,
     ...copy,
     categories: ["developer tools", "productivity", "utilities"],
@@ -933,7 +952,10 @@ export function buildArticleStructuredData(opts: {
       inLanguage: lang,
       datePublished: opts.datePublished,
       dateModified: opts.dateModified,
-      mainEntityOfPage: { "@type": "WebPage", "@id": `${originClean}/#article` },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${originClean}/#article`,
+      },
       image: `${originClean}${SITE_OG_IMAGE.url}`,
       author: { "@type": "Organization", name: SITE_NAME },
       publisher: {
@@ -1015,7 +1037,8 @@ export function buildGuidesIndexStructuredData(
         "@id": `${originClean}/#guides`,
         name: copy?.name ?? "Guides RepoDrop",
         inLanguage: copy?.locale ?? "fr",
-        description: copy?.description ??
+        description:
+          copy?.description ??
           "Tutoriels pas à pas pour importer vos archives .rar, .zip et .tar sur GitHub.",
         numberOfItems: guides.length,
         itemListElement: guides.map((g, i) => ({
